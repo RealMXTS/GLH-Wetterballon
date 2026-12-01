@@ -54,7 +54,7 @@ nav a[aria-current=page]{background:#fff;color:var(--acc2);box-shadow:inset 0 -3
 .person{display:flex;gap:14px;align-items:center}
 .av{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 20px Archivo,sans-serif}
 .person p{margin:2px 0 0;color:var(--mut);font-size:14px}
-.seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:4px;margin:2px 0 14px}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--soft);border-radius:12px;padding:4px;margin:2px 0 14px}
 .seg button{all:unset;cursor:pointer;padding:10px 18px;border-radius:9px;font-weight:600;color:var(--acc2)}
 .seg button[aria-pressed=true]{background:var(--or);color:#fff}
 .seg button:focus-visible{outline:2px solid var(--acc2)}
@@ -66,7 +66,15 @@ nav a[aria-current=page]{background:#fff;color:var(--acc2);box-shadow:inset 0 -3
 .list{display:grid;gap:10px}
 .list button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
 .list button:focus-visible,.list button.on{border-color:var(--or);box-shadow:0 0 0 2px var(--or)}
-.sw{width:16px;height:16px;border-radius:4px;border:1px solid #0002}
+.ic{width:34px;height:34px;flex:none;background:var(--soft);border-radius:8px;padding:3px}
+.ih{display:flex;gap:12px;align-items:center}.ih .ic{width:52px;height:52px;padding:6px}
+.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:12px 0 0;font-size:15px;border-top:1px solid var(--line);padding-top:10px}
+.spec dt{color:var(--mut)}.spec dd{margin:0;font-weight:500}
+.more{display:inline-block;margin-top:12px;font-weight:600;color:var(--or);text-decoration:none}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border-radius:12px;padding:14px;display:grid;justify-items:center;gap:8px;text-align:center;border:2px solid transparent}
+.tile svg{width:64px;height:64px}.tile b{font-size:14px}
+.tile:hover,.tile.on,.tile:focus-visible{border-color:var(--or)}
 .list b{font-weight:600}
 .list small{display:block;color:var(--mut);font-size:14px}
 .qty{font:700 15px Archivo,sans-serif;color:var(--mut);white-space:nowrap}
@@ -117,7 +125,7 @@ footer.band{padding-block:18px}
 @media(max-width:900px){.hero,.mat,.goal{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.mp{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.figs{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}nav a{flex:none;padding:7px 10px;font-size:14px;white-space:nowrap}.mis{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}.mis button{padding:12px 10px}.mis button b{font-size:24px}.mis button span{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats b{font-size:17px}.layer{grid-template-columns:minmax(0,1fr)}.brand span{display:none}.fig{grid-template-columns:90px minmax(0,1fr)}.fig img{width:90px;height:160px}}
+@media(max-width:600px){.seg button{padding:9px 11px;font-size:14px}nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}nav a{flex:none;padding:7px 10px;font-size:14px;white-space:nowrap}.mis{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}.mis button{padding:12px 10px}.mis button b{font-size:24px}.mis button span{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats b{font-size:17px}.layer{grid-template-columns:minmax(0,1fr)}.brand span{display:none}.fig{grid-template-columns:90px minmax(0,1fr)}.fig img{width:90px;height:160px}}
 </style>
 
 <header><div class="bar">
@@ -135,7 +143,7 @@ footer.band{padding-block:18px}
       <small>MINT-Kurs Klasse 10 · Melbeck</small>
     </div>
     <h1>Mit dem Wetterballon in die Stratosphäre</h1>
-    <p class="lead">Wir schicken eine selbst gebaute Sonde an einem Wetterballon bis in über 30 km Höhe. Mit dabei: Kameras, Datenlogger und ein GPS-Tracker.</p>
+    <p class="lead">Wir schicken eine selbst gebaute Sonde an einem Wetterballon bis in über 30 km Höhe. Mit dabei: Kameras, Datenlogger und zwei GPS-Tracker.</p>
     <div class="facts">
       <div><b>Juni 2027</b><span>geplanter Start</span></div>
       <div><b>ca. 30 km</b><span>Zielhöhe</span></div>
@@ -156,8 +164,9 @@ footer.band{padding-block:18px}
   <h2>Unser Material</h2>
   <p id="matText"></p>
   <div class="seg" role="group" aria-label="Ansicht wählen">
-    <button id="vCut" aria-pressed="true">Blick in die Sonde</button>
-    <button id="vAll" aria-pressed="false">Alle Teile</button>
+    <button id="v_cut" aria-pressed="true">Blick in die Sonde</button>
+    <button id="v_all" aria-pressed="false">Alle Teile</button>
+    <button id="v_extra" aria-pressed="false">Zubehör</button>
   </div>
   <div class="mat">
     <div class="box" id="box"></div>
@@ -232,32 +241,59 @@ footer.band{padding-block:18px}
 const people=[["S. Ahrens","Lehrkraft","#063c44"],["Mats P.","Website","#0aa3a3"],["Sophie V.","GPS","#077a80"],["Friedrich Z.","GPS","#077a80"],["Theo S.","Datenlogger","#2a8fbd"],["Johan J.","Datenlogger","#2a8fbd"],["Fiete A.","Datenlogger","#2a8fbd"],["Johannes G.","Kamera","#3b7a3a"]];
 document.getElementById('people').innerHTML=people.map(([n,role,c])=>`<div class="card person"><div class="av" style="background:${c}">${n.split(' ').map(w=>w[0]).join('')}</div><div><h3>${n}</h3><p>${role}</p></div></div>`).join('');
 
+const SF='https://www.stratoflights.com/shop/';
 const cut=[
  {id:'cam',name:'Action-Kamera',q:'2×',c:'#2b2f3a',sub:'Wolfgang Action Cam',txt:'Zwei Kameras filmen den ganzen Flug: eine schaut zur Seite auf den Horizont und die Erdkrümmung, die andere nach unten auf die Landschaft.'},
- {id:'log',name:'Datenlogger',q:'2×',c:'#2a8fbd',sub:'Temperatur, Luftdruck u. a.',txt:'Die Datenlogger speichern während des Fluges laufend Messwerte. Zwei Stück, damit wir auch Daten haben, falls einer ausfällt.'},
- {id:'gps',name:'GPS-Tracker',q:'1×',c:'#0aa3a3',sub:'Spot Trace',txt:'Der Spot Trace sendet über Satellit die Position der Sonde. So können wir sie nach der Landung finden.'},
+ {id:'log',name:'Datenlogger',q:'2×',c:'#2a8fbd',sub:'Temperatur, Luftdruck u. a.',txt:'Die Datenlogger speichern während des Fluges laufend Messwerte wie Temperatur, Luftdruck und Luftfeuchtigkeit. Zwei Stück, damit wir auch Daten haben, falls einer ausfällt.'},
+ {id:'gps',name:'GPS-Tracker SPOT Trace',q:'1×',c:'#0aa3a3',sub:'Ortung per Satellit',txt:'Der SPOT Trace sendet über Satellit die Position der Sonde, auch dort, wo es kein Handynetz gibt.',url:SF+'spot-trace/'},
+ {id:'fin',name:'GPS-Tracker STRATOfinder',q:'1×',c:'#ec7404',sub:'4G-Tracker aus dem Komplettset',txt:'Der zweite Tracker sendet die Position über das Handynetz. Mit zwei Trackern finden wir die Sonde sicherer wieder.',spec:[['Gewicht','96 g inkl. Akku'],['Maße','75 × 45 × 21 mm'],['Akku','3.000 mAh, 24–72 h'],['Genauigkeit','ca. 5 m']],url:SF+'gps-tracker-stratofinder/'},
  {id:'bat',name:'Lithium-Batterie',q:'2×',c:'#3b7a3a',sub:'Strom für die Geräte',txt:'Lithium-Batterien funktionieren auch bei großer Kälte gut, deshalb versorgen sie unsere Geräte bis in die Stratosphäre.'}
 ];
 const all=[
- {id:'bal',name:'Wetterballon',q:'1×',c:'#f4f6f6',sub:'Latex, mit Helium oder Wasserstoff gefüllt',txt:'Der Ballon trägt alles nach oben. Am Start hat er etwa 2 m Durchmesser, in großer Höhe dehnt er sich auf ein Vielfaches aus und platzt schließlich.'},
- {id:'fal',name:'Fallschirm',q:'1×',c:'#0aa3a3',sub:'bremst den Fall',txt:'Nach dem Platzen des Ballons bremst der Fallschirm die Sonde, damit sie sanft landet und niemanden gefährdet.'},
- {id:'sch',name:'Schnur',q:'1×',c:'#7a8a8c',sub:'verbindet alle Teile',txt:'Eine reißfeste Schnur verbindet Ballon, Fallschirm und Sonde. Der Abstand sorgt dafür, dass die Kameras den Ballon nicht ständig im Bild haben.'},
- {id:'son',name:'Sonde',q:'1×',c:'#e9ecef',sub:'Styroporbox mit allen Geräten',txt:'In der Sonde stecken Kameras, Datenlogger, GPS-Tracker und Batterien. Das Styropor ist leicht und schützt vor Kälte und Stößen. Wechsle zu „Blick in die Sonde“, um hineinzuschauen.'}
+ {id:'bal',name:'Wetterballon',q:'1×',c:'#f4f6f6',sub:'Naturkautschuk-Latex, mit Helium gefüllt',txt:'Der Ballon trägt alles nach oben. Weil der Luftdruck sinkt, dehnt er sich immer weiter aus und platzt schließlich. Beim Komplettset gibt es ihn in vier Größen.',spec:[['Größen','800, 1600, 2000 oder 3000 g'],['Platzhöhe','ca. 30–40 km je nach Größe'],['Platzdurchmesser','ca. 7,5–14 m'],['Aufstieg','4–5 m/s']],url:SF+'wetterballon-komplettset/'},
+ {id:'sch',name:'Spezialschnur',q:'1×',c:'#7a8a8c',sub:'verbindet Ballon, Fallschirm und Sonde',txt:'Die Schnur hält alles zusammen, reißt aber bei Bedarf, wie es die Luftfahrtvorschriften verlangen.',spec:[['Material','Polyethylen'],['Länge','50 m'],['Durchmesser','1 mm'],['Reißfestigkeit','ca. 180 N']],url:SF+'spezialschnur/'},
+ {id:'fal',name:'Fallschirm',q:'1×',c:'#0aa3a3',sub:'Ripstop-Nylon',txt:'Nach dem Platzen des Ballons bremst der Fallschirm die Sonde, damit sie sanft landet.',spec:[['Fallschirm 800','107 cm, 70 g'],['Fallschirm 2500','130 cm, 80 g']],url:SF+'fallschirm/'},
+ {id:'son',name:'Styroporsonde',q:'1×',c:'#e9ecef',sub:'mit 2 Stabilitätsflügeln',txt:'Die leichte Box schützt die Technik vor Kälte und Stößen. Die Flügel an der Seite verringern das Drehen, damit die Videos ruhiger werden.',spec:[['Außen','22 × 22 × 18 cm'],['Innen','16 × 16 × 13 cm'],['Wandstärke','ca. 3 cm'],['Gewicht','ca. 200 g']],url:SF+'styroporsonde/'}
 ];
+const extra=[
+ {id:'pack',name:'Batterypack',q:'1×',c:'#3b7a3a',sub:'Strom für die Kamera',txt:'Anders als normale Powerbanks arbeitet das Batterypack auch bei der Kälte in der Stratosphäre.',spec:[['Kapazität','3.400 mAh'],['Gewicht','88 g'],['Schutz','IP65']],url:SF+'batterypack/'},
+ {id:'hand',name:'Handschuhe',q:'2 Paar',c:'#f4f6f6',sub:'Baumwolle',txt:'Beim Befüllen schützen die Handschuhe die empfindliche Haut des Ballons vor Fingernägeln und Hautfett.',url:SF+'handschuhe/'},
+ {id:'tape',name:'Tesa Gewebeband',q:'1×',c:'#e9ecef',sub:'25 m × 50 mm, weiß',txt:'Damit wird die Sonde verschlossen und alles innen festgeklebt.',url:SF+'tesa-gewebeband/'},
+ {id:'book',name:'Wetterballon-Handbuch',q:'1×',c:'#077a80',sub:'gedruckt und als eBook',txt:'Fast 100 Seiten Schritt-für-Schritt-Anleitung für die ganze Mission, vom Bauen bis zum Wiederfinden.',url:SF+'wetterballon-handbuch/'},
+ {id:'he',name:'Helium',q:'',c:'#d9f6f4',sub:'nicht im Set enthalten',txt:'Das Gas für den Ballon gehört nicht zum Komplettset und kommt von einem Gashändler oder aus dem Baumarkt.'}
+];
+const icons={
+ cam:'<rect x="3" y="8" width="22" height="14" rx="3" fill="#2b2f3a"/><circle cx="14" cy="15" r="5" fill="#111"/><circle cx="14" cy="15" r="2.5" fill="#1aa6a8"/>',
+ log:'<rect x="4" y="5" width="20" height="18" rx="3" fill="#2a8fbd"/><rect x="7" y="9" width="14" height="6" rx="1" fill="#0b2e33"/><circle cx="9" cy="19" r="1.6" fill="#5ef08a"/>',
+ gps:'<rect x="6" y="4" width="16" height="20" rx="3" fill="#0aa3a3"/><circle cx="14" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2"/>',
+ fin:'<rect x="5" y="6" width="18" height="16" rx="3" fill="#ec7404"/><path d="M14 9a4 4 0 0 1 4 4c0 3-4 6-4 6s-4-3-4-6a4 4 0 0 1 4-4z" fill="#fff"/>',
+ bat:'<rect x="9" y="3" width="10" height="3" rx="1" fill="#888"/><rect x="7" y="6" width="14" height="19" rx="3" fill="#3b7a3a"/><text x="14" y="19" font-size="8" text-anchor="middle" fill="#fff" font-weight="800">Li</text>',
+ bal:'<ellipse cx="14" cy="11" rx="8" ry="9" fill="#fff" stroke="#9fb3b5"/><path d="M14 20v6" stroke="#7a8a8c"/>',
+ sch:'<path d="M4 22c6-14 14 4 20-12" fill="none" stroke="#7a8a8c" stroke-width="2.5" stroke-linecap="round"/>',
+ fal:'<path d="M3 14Q14 0 25 14Z" fill="#0aa3a3"/><path d="M4 14l10 10 10-10" fill="none" stroke="#7a8a8c"/>',
+ son:'<path d="M1 12h6M21 12h6" stroke="#b8c4c6" stroke-width="3"/><rect x="6" y="6" width="16" height="16" rx="2" fill="#fff" stroke="#9fb3b5"/>',
+ pack:'<rect x="4" y="9" width="20" height="10" rx="3" fill="#3b7a3a"/><rect x="24" y="12" width="2" height="4" fill="#888"/>',
+ hand:'<path d="M8 25V12a2 2 0 0 1 4 0V6a2 2 0 0 1 4 0v6a2 2 0 0 1 4 0v4l2-2a2 2 0 0 1 3 3l-5 8H8z" fill="#fff" stroke="#9fb3b5"/>',
+ tape:'<circle cx="14" cy="14" r="10" fill="#e9ecef" stroke="#9fb3b5"/><circle cx="14" cy="14" r="4" fill="#fff" stroke="#9fb3b5"/>',
+ book:'<rect x="6" y="4" width="16" height="20" rx="2" fill="#077a80"/><ellipse cx="14" cy="12" rx="3.5" ry="4" fill="#fff"/>',
+ he:'<rect x="9" y="7" width="10" height="18" rx="4" fill="#9fb3b5"/><rect x="12" y="3" width="4" height="4" fill="#4d6b70"/><text x="14" y="19" font-size="7" text-anchor="middle" fill="#fff" font-weight="800">He</text>'
+};
+const ic=id=>`<svg class="ic" viewBox="0 0 28 28" aria-hidden="true">${icons[id]}</svg>`;
 
 const svgCut=()=>{
  let s='<svg viewBox="0 0 500 500" role="img" aria-label="Draufsicht in die Sonde"><rect x="4" y="4" width="492" height="492" rx="18" fill="#f4f6f6" stroke="#b8c4c6" stroke-width="2"/><rect x="30" y="30" width="440" height="440" rx="8" fill="#dfe6e7"/>';
  for(let i=0;i<60;i++){s+=`<circle cx="${40+(i*73)%420}" cy="${40+(i*131)%420}" r="2" fill="#c9d3d4"/>`}
- const pos={cam:[[48,48,150,110],[302,302,150,110]],log:[[302,48,150,90],[48,362,150,90]],gps:[[200,200,100,100]],bat:[[48,188,90,150],[362,188,90,150]]};
+ const pos={cam:[[48,48,150,110],[302,302,150,110]],log:[[302,48,150,90],[48,362,150,90]],gps:[[178,172,144,72]],fin:[[178,256,144,72]],bat:[[48,190,90,106],[362,190,90,106]]};
  cut.forEach(it=>pos[it.id].forEach(([x,y,w,h],k)=>{
   s+=`<g class="it" data-id="${it.id}"><rect class="hl" x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${it.c}" stroke="#0003" stroke-width="2"/><rect x="${x+6}" y="${y+6}" width="${w-12}" height="8" rx="4" fill="#ffffff22"/>`;
   if(it.id==='cam'){const lx=k?x+w-10:x-6;s+=`<rect x="${lx}" y="${y+35}" width="16" height="40" rx="4" fill="#111"/><circle cx="${x+w/2}" cy="${y+h/2}" r="26" fill="#111"/><circle cx="${x+w/2}" cy="${y+h/2}" r="15" fill="#1aa6a8"/><circle cx="${x+w/2-5}" cy="${y+h/2-5}" r="4" fill="#fff9"/>`}
   if(it.id==='log'){s+=`<rect x="${x+18}" y="${y+28}" width="${w-36}" height="26" rx="4" fill="#0b2e33"/><text x="${x+w/2}" y="${y+47}" fill="#7ff0e8" font-size="15" text-anchor="middle" font-family="monospace">-21.4°C</text><circle cx="${x+24}" cy="${y+h-18}" r="5" fill="#5ef08a"/>`}
-  if(it.id==='gps'){s+=`<circle cx="${x+50}" cy="${y+42}" r="16" fill="none" stroke="#fff" stroke-width="3"/><circle cx="${x+50}" cy="${y+42}" r="5" fill="#fff"/><text x="${x+50}" y="${y+86}" fill="#fff" font-size="13" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600">SPOT</text>`}
+  if(it.id==='gps'){s+=`<circle cx="${x+34}" cy="${y+36}" r="14" fill="none" stroke="#fff" stroke-width="3"/><circle cx="${x+34}" cy="${y+36}" r="4" fill="#fff"/><text x="${x+90}" y="${y+42}" fill="#fff" font-size="16" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700">SPOT</text>`}
+  if(it.id==='fin'){s+=`<path d="M${x+34} ${y+18}a12 12 0 0 1 12 12c0 9-12 20-12 20s-12-11-12-20a12 12 0 0 1 12-12z" fill="#fff"/><circle cx="${x+34}" cy="${y+30}" r="4" fill="#ec7404"/><text x="${x+92}" y="${y+42}" fill="#fff" font-size="16" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700">4G</text>`}
   if(it.id==='bat'){s+=`<rect x="${x+w/2-12}" y="${y-8}" width="24" height="12" rx="3" fill="#888"/><text x="${x+w/2}" y="${y+h/2+6}" fill="#fff" font-size="18" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800">Li</text>`}
   s+='</g>';
  }));
- return s+'<path d="M200 250 H138 M300 250 H362 M250 200 V158 M250 300 V362" stroke="#e5484d" stroke-width="3" stroke-dasharray="6 5"/></svg>';
+ return s+'</svg>';
 };
 const svgAll=()=>{
  const t=(x,y,l)=>`<text x="${x}" y="${y}" font-size="19" font-family="Inter,sans-serif" font-weight="600" fill="#0b2e33" paint-order="stroke" stroke="#e6f7f6" stroke-width="4">${l}</text>`;
@@ -265,25 +301,25 @@ const svgAll=()=>{
  <g class="it" data-id="bal"><ellipse class="hl" cx="220" cy="120" rx="95" ry="108" fill="#fdfefe" stroke="#9fb3b5" stroke-width="2"/><ellipse cx="185" cy="80" rx="22" ry="36" fill="#e6f7f6"/><path d="M208 226 h24 l-6 14 h-12z" fill="#c9d3d4"/></g>
  <g class="it" data-id="sch"><path class="hl" d="M220 240 V350 M220 410 V520" stroke="#7a8a8c" stroke-width="3" fill="none"/><rect x="200" y="240" width="40" height="280" fill="transparent"/></g>
  <g class="it" data-id="fal"><path class="hl" d="M160 375 Q220 310 280 375 Z" fill="#0aa3a3" stroke="#077a80" stroke-width="2"/><path d="M180 375 Q220 340 200 375 M240 375 Q220 340 260 375" fill="#077a80"/><path d="M162 375 L220 410 L278 375" stroke="#7a8a8c" stroke-width="2" fill="none"/></g>
- <g class="it" data-id="son"><rect class="hl" x="175" y="520" width="90" height="80" rx="8" fill="#f4f6f6" stroke="#9fb3b5" stroke-width="2"/><circle cx="220" cy="560" r="14" fill="#111"/><circle cx="220" cy="560" r="7" fill="#1aa6a8"/><text x="220" y="592" font-size="12" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" fill="#077a80">GLH</text></g>
- <path d="M318 120 H350 M282 365 H350 M226 300 H350 M268 560 H350" stroke="#0aa3a3" stroke-width="2"/>
+ <g class="it" data-id="son"><path d="M175 540 h-52 v50 h52 M265 540 h52 v50 h-52" fill="#f4f6f6" stroke="#9fb3b5" stroke-width="2"/><rect class="hl" x="175" y="520" width="90" height="80" rx="8" fill="#f4f6f6" stroke="#9fb3b5" stroke-width="2"/><circle cx="220" cy="560" r="14" fill="#111"/><circle cx="220" cy="560" r="7" fill="#1aa6a8"/><text x="220" y="592" font-size="12" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" fill="#077a80">GLH</text></g>
+ <path d="M318 120 H350 M282 365 H350 M226 300 H350 M320 560 H350" stroke="#0aa3a3" stroke-width="2"/>
  ${t(356,126,'Wetterballon')}${t(356,371,'Fallschirm')}${t(356,306,'Schnur')}${t(356,566,'Sonde')}</svg>`;
 };
+const svgExtra=()=>`<div class="tiles">${extra.map(it=>`<button class="tile" data-id="${it.id}"><svg viewBox="0 0 28 28" aria-hidden="true">${icons[it.id]}</svg><b>${it.name}</b></button>`).join('')}</div>`;
 
 const box=document.getElementById('box'),list=document.getElementById('list'),info=document.getElementById('info'),mt=document.getElementById('matText');
+const views={cut:[cut,svgCut,'So sieht es aus, wenn man von oben in unsere Styroporbox schaut. Tippe auf ein Teil, um mehr zu erfahren.'],all:[all,svgAll,'So hängt alles zusammen: oben der Ballon, darunter Fallschirm und Sonde, verbunden mit der Spezialschnur.'],extra:[extra,svgExtra,'Diese Teile aus dem Komplettset brauchen wir beim Vorbereiten und Starten.']};
 let items=cut;
 const pick=id=>{const it=items.find(i=>i.id===id);
  document.querySelectorAll('#material [data-id]').forEach(e=>e.classList.toggle('on',e.dataset.id===id));
- info.innerHTML=`<h3>${it.q} ${it.name}</h3><p style="color:var(--mut);margin:4px 0 8px">${it.sub}</p><p style="margin:0">${it.txt}</p>`};
-const view=v=>{const isCut=v==='cut';items=isCut?cut:all;
- document.getElementById('vCut').setAttribute('aria-pressed',isCut);document.getElementById('vAll').setAttribute('aria-pressed',!isCut);
- mt.textContent=isCut?'So sieht es aus, wenn man von oben in unsere Styroporbox schaut. Tippe auf ein Teil, um mehr zu erfahren.':'So hängt alles zusammen: oben der Ballon, darunter Fallschirm und Sonde, verbunden mit einer Schnur.';
- box.innerHTML=isCut?svgCut():svgAll();
- list.innerHTML=items.map(it=>`<button data-id="${it.id}"><i class="sw" style="background:${it.c}"></i><span><b>${it.name}</b><small>${it.sub}</small></span><span class="qty">${it.q}</span></button>`).join('');
+ info.innerHTML=`<div class="ih">${ic(it.id)}<div><h3>${it.q?it.q+' ':''}${it.name}</h3><p style="color:var(--mut);margin:2px 0 0">${it.sub}</p></div></div><p style="margin:12px 0 0">${it.txt}</p>${it.spec?`<dl class="spec">${it.spec.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`:''}${it.url?`<a class="more" href="${it.url}" target="_blank" rel="noopener">Bei Stratoflights ansehen ↗</a>`:''}`};
+const view=v=>{const [arr,svg,txt]=views[v];items=arr;
+ ['cut','all','extra'].forEach(k=>document.getElementById('v_'+k).setAttribute('aria-pressed',k===v));
+ mt.textContent=txt;box.innerHTML=svg();
+ list.innerHTML=items.map(it=>`<button data-id="${it.id}">${ic(it.id)}<span><b>${it.name}</b><small>${it.sub}</small></span><span class="qty">${it.q}</span></button>`).join('');
  document.querySelectorAll('#material [data-id]').forEach(e=>e.addEventListener('click',()=>pick(e.dataset.id)));
  pick(items[0].id)};
-document.getElementById('vCut').addEventListener('click',()=>view('cut'));
-document.getElementById('vAll').addEventListener('click',()=>view('all'));
+['cut','all','extra'].forEach(k=>document.getElementById('v_'+k).addEventListener('click',()=>view(k)));
 view('cut');
 
 const sky=document.getElementById('sky');
