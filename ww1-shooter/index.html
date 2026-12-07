@@ -14,7 +14,7 @@
    LAYOUT: menu column left, profile card right; HUD in the four corners */
 :root{--mud:#221d16;--paper:#d8ceb6;--ink:#1d1912;--red:#9b2b1f;--fog:#9aa09a;--dim:rgba(20,17,12,.72)}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;overflow:hidden;background:#111;color:var(--paper);font:16px/1.45 "Special Elite","Courier New",monospace;user-select:none}
+html,body{-webkit-touch-callout:none;-webkit-user-select:none;touch-action:manipulation;margin:0;height:100%;overflow:hidden;background:#111;color:var(--paper);font:16px/1.45 "Special Elite","Courier New",monospace;user-select:none}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block}
 .ov{position:fixed;inset:0;display:none;z-index:5}
 .ov.on{display:flex}
@@ -97,6 +97,20 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 #tip{position:absolute;left:50%;bottom:22%;transform:translateX(-50%);font-size:18px;opacity:0;transition:opacity .4s;background:rgba(0,0,0,.5);padding:6px 14px}
 #load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#141210;z-index:20;font-size:20px}
 .note{font-size:13px;color:#5d5442}
+#touch{position:fixed;inset:0;z-index:4;display:none;touch-action:none}
+body.touch.playing #touch{display:block}
+#joy{position:absolute;left:32px;bottom:36px;width:160px;height:160px;border-radius:50%;background:rgba(0,0,0,.25);border:2px solid rgba(232,223,200,.4)}
+#joy i{position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px;border-radius:50%;background:rgba(232,223,200,.55)}
+.tb{position:absolute;border-radius:50%;width:64px;height:64px;padding:0;background:rgba(20,17,12,.45);border:2px solid rgba(232,223,200,.5);color:#e8dfc8;font:12px "Special Elite",monospace;touch-action:none}
+.tb.on{background:rgba(155,43,31,.75)}
+#tFire{right:24px;bottom:40px;width:112px;height:112px;font-size:16px;background:rgba(155,43,31,.45)}
+#tAds{right:152px;bottom:30px;width:78px;height:78px}
+#tRl{right:40px;bottom:172px}#tGr{right:140px;bottom:128px}#tMed{right:226px;bottom:122px}#tCr{right:250px;bottom:30px}#tSw{right:40px;bottom:250px}
+#tPause{right:14px;top:14px;width:52px;height:52px;font-size:18px}
+body.touch .tr,body.touch .keys:not(#hitems){display:none}
+body.touch .bl{bottom:auto;top:86px;width:200px}body.touch #hpnum{font-size:24px}
+body.touch .br{bottom:auto;top:14px;right:80px}body.touch #ammo{font-size:30px}
+body.touch #hitems{font-size:12px}
 </style>
 </head>
 <body>
@@ -117,6 +131,8 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 </div>
 
 <!-- Hauptmenü -->
+<div id="touch"><div id="joy"><i></i></div><button class="tb" id="tPause" aria-label="Pause">II</button><button class="tb" id="tFire">FEUER</button><button class="tb" id="tAds">Zielen</button><button class="tb" id="tRl">Laden</button><button class="tb" id="tGr">Granate</button><button class="tb" id="tMed">Verband</button><button class="tb" id="tCr">Ducken</button><button class="tb" id="tSw">Waffe</button></div>
+
 <div id="menu" class="ov shade on">
   <div class="col">
     <h1>Niemandsland</h1>
@@ -158,7 +174,8 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
       <button class="opt" id="tRain">Regen</button>
       <button class="opt" id="tInv">Maus Y invertieren</button>
     </div>
-    <p class="note">Steuerung: WASD bewegen · Shift sprinten · C ducken · Linksklick schießen · Rechtsklick zielen · R nachladen · G Granate · H Verband · Esc Pause</p>
+    <p class="note">iPad: linker Stick bewegen (ganz nach vorn = sprinten), rechts wischen zum Umsehen, Buttons für Feuer, Zielen, Laden, Granate, Verband, Ducken, Waffe.</p>
+    <p class="note">Tastatur: WASD bewegen · Shift sprinten · C ducken · Linksklick schießen · Rechtsklick zielen · R nachladen · G Granate · H Verband · Esc Pause</p>
   </div>
 </div>
 
@@ -225,6 +242,8 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 const $=s=>document.querySelector(s);
 if(!window.THREE){$('#load').textContent='Three.js konnte nicht geladen werden – bitte Internetverbindung prüfen.';throw new Error('no three')}
 
+const isTouch=matchMedia('(pointer:coarse)').matches||(navigator.maxTouchPoints>1&&/Macintosh|iPad/.test(navigator.userAgent));
+if(isTouch)document.body.classList.add('touch');
 /* ---------- Speicher ---------- */
 const mem={};
 const store={
@@ -258,7 +277,7 @@ const WEAPONS={
 };
 const WIDS=Object.keys(WEAPONS);
 const DEF_P={name:'Soldat',nation:'de',uniform:'#5d6450',helmet:'stahl',skin:'#e0ac85',beard:'mous',level:1,xp:0,money:0,owned:['g98'],equipped:'g98',dmgTier:0,highscore:0,kills:0};
-const DEF_S={difficulty:'normal',sens:1,fov:75,vol:.7,shadows:true,rain:true,invertY:false};
+const DEF_S={difficulty:'normal',sens:1,fov:75,vol:.7,shadows:!isTouch,rain:true,invertY:false};
 const P=Object.assign({},DEF_P,store.get('nl_profile',{}));
 const S=Object.assign({},DEF_S,store.get('nl_settings',{}));
 const saveP=()=>store.set('nl_profile',P), saveS=()=>store.set('nl_settings',S);
@@ -268,7 +287,7 @@ const dmgMult=()=>(1+.03*(P.level-1))*(1+.1*P.dmgTier);
 /* ---------- Renderer & Szene ---------- */
 const canvas=$('#c');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.setPixelRatio(Math.min(devicePixelRatio,isTouch?1.25:1.5));
 renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=S.shadows;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();
@@ -473,7 +492,7 @@ const keys={};let firing=false,adsHeld=false,crouch=false;
 let yaw=0,pitch=0,recoilP=0,recoilY=0,adsT=0,bob=0,shake=0,swap=0;
 const wst={};let cur='g98';
 const ray=new THREE.Raycaster();
-let locked=false,noLock=false,tNow=0;
+let locked=false,noLock=isTouch,tNow=0,jx=0,jy=0;
 
 function enemyOpts(){const pool=P.nation==='de'?['fr','uk']:['de'];const n=NATIONS[pool[Math.random()*pool.length|0]];
   return{uniform:n.uniform,helmet:n.helmet,skin:SKINS[Math.random()*3|0],beard:Math.random()<.4?'mous':'none'}}
@@ -537,12 +556,12 @@ function damage(n,msg){
 }
 function updPlayer(dt){
   const W=WEAPONS[cur];
-  const fwd=(keys.KeyW?1:0)-(keys.KeyS?1:0),str=(keys.KeyD?1:0)-(keys.KeyA?1:0);
-  const crouching=crouch||keys.ControlLeft;const sprint=keys.ShiftLeft&&fwd>0&&!crouching&&adsT<.3;
+  const fwd=Math.max(-1,Math.min(1,(keys.KeyW?1:0)-(keys.KeyS?1:0)-jy)),str=Math.max(-1,Math.min(1,(keys.KeyD?1:0)-(keys.KeyA?1:0)+jx));
+  const crouching=crouch||keys.ControlLeft;const sprint=(keys.ShiftLeft||jy<-.93)&&fwd>0&&!crouching&&adsT<.3;
   const spd=crouching?1.6:sprint?5.6:3.2;
   const sy=Math.sin(yaw),cy=Math.cos(yaw);
   let mx=(-sy*fwd+cy*str),mz=(-cy*fwd-sy*str);const l=Math.hypot(mx,mz);
-  if(l>0){mx/=l;mz/=l;camera.position.x+=mx*spd*dt;camera.position.z+=mz*spd*dt;bob+=dt*spd*2.2}
+  if(l>.05){const m=Math.min(1,l);mx/=l;mz/=l;camera.position.x+=mx*spd*m*dt;camera.position.z+=mz*spd*m*dt;bob+=dt*spd*m*2.2}
   camera.position.x=Math.max(-TLEN+.5,Math.min(TLEN-.5,camera.position.x));camera.position.z=Math.max(-TW+.35,Math.min(TW-.35,camera.position.z));
   run.eye+=((crouching?1.0:1.68)-run.eye)*Math.min(1,dt*10);
   camera.position.y=FLOOR+run.eye+(l>0?Math.sin(bob*2)*.035*(1-adsT*.8):0);
@@ -644,7 +663,7 @@ function updHud(){if(!run)return;const W=WEAPONS[cur],st=wst[cur];
   $('#hname').textContent=P.name;$('#hlvl').textContent=P.level;$('#hmoney').textContent=P.money+' $';$('#xpb i').style.width=(P.xp/xpNeed(P.level)*100)+'%';
   $('#wavet').textContent='Welle '+run.wave;$('#hleft').textContent='Feinde: '+Math.max(0,run.total-run.down);$('#hrec').textContent=P.highscore;
   $('#hpnum').textContent=run.hp;$('#hpbar i').style.width=run.hp+'%';$('#lowhp').style.opacity=run.hp<=30?(1-run.hp/30)*.9:0;
-  $('#hitems').textContent=`Granaten ${run.gren} [G] · Verbände ${run.med} [H]`;
+  $('#hitems').textContent=isTouch?`Granaten ${run.gren} · Verbände ${run.med}`:`Granaten ${run.gren} [G] · Verbände ${run.med} [H]`;
   $('#wname').textContent=W.name;$('#ammo').textContent=st.rl?'Lädt …':`${st.ammo} / ${W.mag}`;
 }
 
@@ -662,7 +681,7 @@ function startRun(save){
   cur=P.owned.includes(P.equipped)?P.equipped:'g98';makeGun(cur);
   camera.position.set(0,FLOOR+1.68,0);yaw=0;pitch=0;
   state='playing';show(null);$('#hud').classList.add('on');lock();updHud();
-  tip('Linksklick schießen · Rechtsklick zielen · halte sie vom Graben fern!',4000);
+  tip(isTouch?'Links bewegen · rechts wischen zum Umsehen · halte sie vom Graben fern!':'Linksklick schießen · Rechtsklick zielen · halte sie vom Graben fern!',4000);
   setTimeout(()=>{if(state==='playing'&&run&&run.toSpawn===0&&run.total===0)startWave()},2500);
 }
 function snapshot(){return{wave:run.wave-(run.toSpawn>0||enemies.some(e=>!e.dead)?1:0),hp:run.startHp,gren:run.gren,med:run.med,diff:run.diff,date:new Date().toLocaleDateString('de-DE')}}
@@ -678,7 +697,7 @@ function waveDone(){
 function nextWave(){initAudio();for(const id of P.owned){wst[id].ammo=WEAPONS[id].mag;wst[id].rl=0}
   if(!P.owned.includes(cur))cur='g98';cur=P.owned.includes(P.equipped)?P.equipped:cur;makeGun(cur);
   state='playing';show(null);$('#hud').classList.add('on');lock();updHud();setTimeout(()=>{if(state==='playing')startWave()},1500)}
-function pause(){if(state!=='playing')return;state='paused';firing=false;adsHeld=false;show('pause')}
+function pause(){if(state!=='playing')return;state='paused';firing=false;adsHeld=false;$('#tAds').classList.remove('on');show('pause')}
 function resume(){state='playing';show(null);lock()}
 function gameOver(){
   state='over';const done=run.wave-1;if(done>P.highscore)P.highscore=done;store.del('nl_save');saveP();
@@ -799,10 +818,28 @@ canvas.addEventListener('mousedown',e=>{if(state!=='playing')return;initAudio();
 addEventListener('mouseup',e=>{if(e.button===0)firing=false;if(e.button===2)adsHeld=false});
 addEventListener('contextmenu',e=>e.preventDefault());
 
+/* ---------- Touch (iPad) ---------- */
+{const tc=$('#touch'),joy=$('#joy'),knob=joy.querySelector('i');let joyId=null,lookId=null,fireId=null,lx=0,ly=0;
+const updJoy=t=>{const r=joy.getBoundingClientRect();let dx=(t.clientX-r.left-r.width/2)/62,dy=(t.clientY-r.top-r.height/2)/62;const l=Math.hypot(dx,dy);if(l>1){dx/=l;dy/=l}jx=dx;jy=dy;knob.style.transform=`translate(${dx*48}px,${dy*48}px)`};
+const act={tAds(b){adsHeld=!adsHeld;b.classList.toggle('on',adsHeld)},tRl:reload,tGr:throwGrenade,tMed:useMedkit,tCr(b){crouch=!crouch;b.classList.toggle('on',crouch)},
+  tSw(){const ow=WIDS.filter(i=>P.owned.includes(i));selectW(ow[(ow.indexOf(cur)+1)%ow.length])},tPause:pause};
+tc.addEventListener('touchstart',e=>{e.preventDefault();initAudio();if(state!=='playing')return;
+  for(const t of e.changedTouches){const b=t.target.closest&&t.target.closest('.tb,#joy');
+    if(b&&b.id==='joy'){if(joyId==null){joyId=t.identifier;updJoy(t)}}
+    else if(b&&b.id==='tFire'){firing=true;fire();if(!WEAPONS[cur].auto)firing=false;fireId=t.identifier;if(lookId==null){lookId=t.identifier;lx=t.clientX;ly=t.clientY}}
+    else if(b){act[b.id]&&act[b.id](b)}
+    else if(lookId==null){lookId=t.identifier;lx=t.clientX;ly=t.clientY}}},{passive:false});
+tc.addEventListener('touchmove',e=>{e.preventDefault();for(const t of e.changedTouches){
+  if(t.identifier===joyId)updJoy(t);
+  if(t.identifier===lookId&&state==='playing'){const k=.0048*S.sens*(camera.fov/S.fov);yaw-=(t.clientX-lx)*k;pitch-=(t.clientY-ly)*k*(S.invertY?-1:1);pitch=Math.max(-1.45,Math.min(1.45,pitch));lx=t.clientX;ly=t.clientY}}},{passive:false});
+const end=e=>{for(const t of e.changedTouches){if(t.identifier===joyId){joyId=null;jx=jy=0;knob.style.transform=''}if(t.identifier===fireId){fireId=null;firing=false}if(t.identifier===lookId)lookId=null}};
+tc.addEventListener('touchend',end);tc.addEventListener('touchcancel',end);}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+
 /* ---------- Schleife ---------- */
 let last=performance.now();
 function loop(now){
-  requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;tNow+=dt;
+  requestAnimationFrame(loop);document.body.classList.toggle('playing',state==='playing');const dt=Math.min(.05,(now-last)/1000);last=now;tNow+=dt;
   if(state==='playing'){updPlayer(dt);updWeapon(dt);updSpawns(dt);updEnemies(dt);updGrenades(dt)}
   else if(state==='between'||state==='over'){updEnemies(dt)}
   else if(state==='menu'){camera.position.set(Math.sin(tNow*.03)*6,FLOOR+1.72,0);camera.rotation.set(-.015+Math.sin(tNow*.2)*.01,Math.sin(tNow*.05)*.35,0)}
