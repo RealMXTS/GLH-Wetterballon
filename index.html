@@ -5,210 +5,282 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GLH Stratosphärenballon</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="Stratosphärenmission des MINT-Kurses Klasse 10 am Gymnasium Lüneburger Heide: Wetterballon-Start im Juni 2027.">
 <style>
-/* VOICE everyday, school science project
-   IDEA a mission dossier: the sky from ground to stratosphere is the page's spine
-   PICTURE start: balloon in the atmosphere layers; material: top-down cutaway or full flight train
-   COLOUR white ground, turquoise lead, deep teal ink, GLH orange only in the logo
-   TYPE Archivo 800 display + Inter
-   LAYOUT tab bar on top; start = title left, sky picture right; phone: title, picture, text */
-:root{color-scheme:light;--bg:#ffffff;--ink:#0b2e33;--mut:#4d6b70;--card:#ffffff;--soft:#e6f7f6;--line:#cdeae8;--acc:#0aa3a3;--acc2:#077a80;--deep:#063c44;--or:#ec7404}
+/* VOICE everyday, but presented like a real mission site
+   IDEA mission control: sky band from ground to stratosphere, hardware shown like a flight manifest
+   PICTURE hero: static balloon scene across the atmosphere layers; material: real photos of our hardware
+   COLOUR white ground, turquoise lead (#0aa3a3 / deep #064e56), GLH orange accent (#ec7404)
+   TYPE Archivo 800 display + Inter text, both self-hosted
+   LAYOUT glass header with tab pills; hero = text left, sky right; phone: text, sky, stats */
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/archivo-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/archivo-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--bg:#fff;--ink:#0b2e33;--mut:#55707a;--soft:#eef9f8;--soft2:#f6fbfb;--line:#d6ecea;--tq:#0aa3a3;--tq2:#077a80;--deep:#053a41;--or:#ec7404;--or2:#c96200;--r:18px;--sh:0 1px 2px #0b2e330d,0 8px 24px #0b2e3314;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;margin:0;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:Archivo,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
-h1{font-size:clamp(32px,4.4vw,48px);font-weight:800}
-h2{font-size:clamp(26px,3.2vw,36px);font-weight:800;margin-bottom:8px}
-h2::after{content:"";display:block;width:48px;height:4px;background:var(--or);border-radius:2px;margin-top:10px}
+h1{font-size:clamp(36px,5.2vw,62px);font-weight:800}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
 h3{font-size:19px;font-weight:700}
 p{margin:0 0 12px;max-width:66ch}
-a{color:var(--acc2)}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(20px,3vw,36px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--acc2);color:#fff;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--acc2);z-index:6}
-.bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:10px}
-.brand{display:flex;align-items:center;gap:10px;font:700 16px Archivo,sans-serif;color:#fff;text-decoration:none;margin-right:auto}
-.brand .dot{width:14px;height:14px;border-radius:50%;background:var(--or)}
-nav{display:flex;gap:4px;flex-wrap:wrap}
-nav a{color:#e3fbfa;text-decoration:none;padding:9px 12px;border-radius:8px;font-weight:500;font-size:15px}
-nav a:hover{background:#ffffff26;color:#fff}
-nav a[aria-current=page]{background:#fff;color:var(--acc2);box-shadow:inset 0 -3px 0 var(--or)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
-.logo{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:16px}
-.logo img{width:min(280px,100%);height:auto}
-.logo small{color:var(--mut);font-size:14px}
-.lead{font-size:18px;color:var(--mut);margin-top:14px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:12px;margin-top:24px}
-.facts div{border-top:3px solid var(--or);padding-top:8px}
-.facts b{display:block;font:800 24px Archivo,sans-serif;white-space:nowrap}
-.facts span{color:var(--mut);font-size:14px}
-.sky{position:relative;height:clamp(320px,58vh,520px);border-radius:16px;overflow:hidden;background:linear-gradient(#042c33,#07606a 40%,#18aeb0 78%,#bdeeea)}
+a{color:var(--tq2)}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.sub{color:var(--mut);font-size:17px;margin-top:10px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.head h2::after{content:"";display:block;width:44px;height:4px;border-radius:2px;background:var(--or);margin-top:12px}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#ffffffd9;backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid #0b2e3312;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#fff;z-index:21}
+.bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:16px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto;font:700 16px Archivo,sans-serif;white-space:nowrap}
+.mark{display:flex;gap:2px}.mark i{width:12px;height:12px;background:var(--or);border-radius:2px}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 13px;border-radius:999px;font-weight:500;font-size:15px;transition:background .2s,color .2s}
+nav a:hover{background:var(--soft);color:var(--tq2)}
+nav a[aria-current=page]{background:var(--tq);color:#fff}
+
+.view{animation:in .45s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.hero{background:linear-gradient(160deg,#032a30 0%,#064e56 45%,#0a8f92 100%);color:#fff;margin-top:-1px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#ffffff1a;border:1px solid #ffffff2e;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500;margin-bottom:20px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--or);box-shadow:0 0 0 4px #ec740433}
+.hero .sub{color:#cfeeee;font-size:18px;margin:18px 0 0}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:12px;transition:transform .2s var(--ease),background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.or{background:var(--or);color:#fff;box-shadow:0 6px 18px #ec740455}
+.btn.or:hover{background:var(--or2)}
+.btn.gh{background:#ffffff14;color:#fff;border:1px solid #ffffff40}
+.btn.gh:hover{background:#ffffff26}
+.count{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+.count div{background:#ffffff12;border:1px solid #ffffff24;border-radius:14px;padding:12px 16px;min-width:96px}
+.count b{display:block;font:800 30px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.count span{font-size:13px;color:#bfe6e6}
+.sky{position:relative;height:clamp(340px,56vh,520px);border-radius:24px;overflow:hidden;background:linear-gradient(#020f1f,#06324a 38%,#0a8f92 80%,#9be3dc);box-shadow:0 30px 60px #0006,inset 0 0 0 1px #ffffff1f}
 .sky svg{position:absolute;inset:0;width:100%;height:100%}
-.btn{display:inline-block;margin-top:18px;background:var(--or);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px}
-.btn:hover{background:#c96200}
-.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:16px;margin-top:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;transition:box-shadow .2s,transform .2s}
-.person:hover{transform:translateY(-2px);box-shadow:0 6px 18px #0aa3a31f}
-.person{display:flex;gap:14px;align-items:center}
-.av{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 20px Archivo,sans-serif}
-.person p{margin:2px 0 0;color:var(--mut);font-size:14px}
-.seg{display:inline-flex;flex-wrap:wrap;background:var(--soft);border-radius:12px;padding:4px;margin:2px 0 14px}
-.seg button{all:unset;cursor:pointer;padding:10px 18px;border-radius:9px;font-weight:600;color:var(--acc2)}
-.seg button[aria-pressed=true]{background:var(--or);color:#fff}
-.seg button:focus-visible{outline:2px solid var(--acc2)}
-.mat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
-.box{position:relative;width:100%;background:var(--soft);border-radius:16px;padding:12px}
-.box svg{width:100%;height:auto;display:block;max-height:min(62vh,520px)}
-.box g.it{cursor:pointer}
-.box g.it:hover .hl,.box g.it.on .hl{stroke:var(--or);stroke-width:5}
-.list{display:grid;gap:10px}
-.list button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
-.list button:focus-visible,.list button.on{border-color:var(--or);box-shadow:0 0 0 2px var(--or)}
-.ic{width:34px;height:34px;flex:none;background:var(--soft);border-radius:8px;padding:3px}
-.ih{display:flex;gap:12px;align-items:center}.ih .ic{width:52px;height:52px;padding:6px}
-.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:12px 0 0;font-size:15px;border-top:1px solid var(--line);padding-top:10px}
+
+.strip{border-bottom:1px solid var(--line)}
+.strip .wrap{display:flex;align-items:center;gap:clamp(16px,4vw,48px);flex-wrap:wrap;justify-content:space-between}
+.strip img{width:230px;height:auto}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,auto));gap:clamp(16px,3vw,40px)}
+.kpis b{display:block;font:800 26px Archivo,sans-serif;color:var(--tq2);white-space:nowrap}
+.kpis span{font-size:13px;color:var(--mut)}
+
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.feat{display:block;text-decoration:none;color:var(--ink);background:var(--soft2);border:1px solid var(--line);border-radius:var(--r);padding:24px;transition:transform .25s var(--ease),box-shadow .25s,border-color .25s}
+.feat:hover{transform:translateY(-4px);box-shadow:var(--sh);border-color:#bfe3e0}
+.feat svg{width:44px;height:44px;margin-bottom:14px}
+.feat p{color:var(--mut);margin:8px 0 12px;font-size:15px}
+.feat span{color:var(--or);font-weight:600;font-size:15px}
+
+.timeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:8px;position:relative}
+.timeline::before{content:"";position:absolute;left:10%;right:10%;top:23px;height:3px;background:linear-gradient(90deg,var(--tq),var(--or))}
+.step{text-align:center;padding:0 8px;position:relative}
+.step i{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 12px;border-radius:50%;background:#fff;border:3px solid var(--tq);font:800 17px Archivo,sans-serif;color:var(--tq2);font-style:normal}
+.step:last-child i{border-color:var(--or);color:var(--or)}
+.step b{display:block;font-family:Archivo,sans-serif;font-size:17px}
+.step span{font-size:14px;color:var(--mut)}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.grid-team{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.person{display:flex;gap:14px;align-items:center;transition:transform .25s var(--ease),box-shadow .25s}
+.person:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.av{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;color:#fff;font:800 19px Archivo,sans-serif}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;margin-top:4px}
+
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--soft);border-radius:14px;padding:5px}
+.seg button{all:unset;cursor:pointer;padding:10px 16px;border-radius:10px;font-weight:600;font-size:15px;color:var(--tq2);transition:background .2s,color .2s}
+.seg button:hover{background:#fff}
+.seg button[aria-pressed=true]{background:var(--tq);color:#fff;box-shadow:0 4px 12px #0aa3a340}
+.seg button:focus-visible{outline:2px solid var(--or)}
+.pane{margin-top:22px}
+.hw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.hw .item{grid-column:span 2}.hw .item:nth-child(n+4){grid-column:span 3}
+.hw .item:nth-child(n+4) .ph{aspect-ratio:16/8}
+.item{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s var(--ease),box-shadow .3s}
+.item:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.ph{position:relative;aspect-ratio:16/10;background:var(--soft);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
+.item:hover .ph img{transform:scale(1.04)}
+.qty{position:absolute;top:12px;left:12px;background:var(--or);color:#fff;font:800 15px Archivo,sans-serif;padding:5px 11px;border-radius:999px}
+.tag{position:absolute;top:12px;right:12px;background:#ffffffe6;color:var(--tq2);font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
+.ib{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ib small{color:var(--mut);font-size:14px}
+.ib p{font-size:15px;margin:4px 0 0}
+.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:10px 0 0;font-size:14px;border-top:1px solid var(--line);padding-top:10px}
 .spec dt{color:var(--mut)}.spec dd{margin:0;font-weight:500}
-.more{display:inline-block;margin-top:12px;font-weight:600;color:var(--or);text-decoration:none}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.tile{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border-radius:12px;padding:14px;display:grid;justify-items:center;gap:8px;text-align:center;border:2px solid transparent}
-.tile svg{width:64px;height:64px}.tile b{font-size:14px}
-.tile:hover,.tile.on,.tile:focus-visible{border-color:var(--or)}
-.list b{font-weight:600}
-.list small{display:block;color:var(--mut);font-size:14px}
-.qty{font:700 15px Archivo,sans-serif;color:var(--mut);white-space:nowrap}
+.more{margin-top:auto;padding-top:10px;font-weight:600;color:var(--or);text-decoration:none;font-size:14px}
+
+.mat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:start}
+.box{background:var(--soft);border-radius:22px;padding:14px}
+.box svg{width:100%;height:auto;display:block;max-height:min(64vh,540px)}
+.box .it{cursor:pointer}
+.box g.it .hl{transition:stroke .2s,stroke-width .2s}
+.box g.it:hover .hl,.box g.it.on .hl{stroke:var(--or);stroke-width:5}
+.box div.it{border:2px solid transparent;transition:border-color .2s}
+.box div.it:hover,.box div.it.on{border-color:var(--or)}
+.list{display:grid;gap:8px}
+.list button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.list button:hover{border-color:#bfe3e0}
+.list button.on,.list button:focus-visible{border-color:var(--or);box-shadow:0 0 0 2px var(--or)}
+.list b{font-weight:600}.list small{display:block;color:var(--mut);font-size:13px}
+.thumb{width:46px;height:46px;border-radius:10px;object-fit:cover;background:var(--soft)}
+.ic{width:46px;height:46px;border-radius:10px;background:var(--soft);padding:7px}
+.q{font:700 15px Archivo,sans-serif;color:var(--mut);white-space:nowrap}
+.info{margin-top:12px}
+.info img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;margin-bottom:12px}
+
 .goal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
 .layers{display:grid;gap:8px}
-.layer{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;align-items:center;padding:10px 16px;border-radius:12px;color:#fff}
+.layer{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;align-items:center;padding:12px 18px;border-radius:14px;color:#fff;transition:transform .25s var(--ease)}
+.layer:hover{transform:translateX(4px)}
 .layer b{font:800 18px Archivo,sans-serif;white-space:nowrap}
 .layer span{font-size:14px}
-.empty{display:grid;place-items:center;text-align:center;min-height:240px;border:2px dashed var(--line);border-radius:16px;padding:32px;background:var(--soft)}
-.empty svg{width:140px;height:140px;margin-bottom:16px}
-.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
-.fig{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start;background:var(--soft);border-radius:16px;padding:16px}
-.fig img{width:120px;height:214px;object-fit:cover;border-radius:60px 60px 14px 14px;border:3px solid #fff;box-shadow:0 0 0 2px var(--or)}
-.fig h3{font-size:26px;color:var(--acc2)}
-.fig dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0 0;font-size:15px}
-.fig dt{color:var(--mut)}
-.fig dd{margin:0;font-weight:500}
-.mis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
-.mis button{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:6px}
-.mis button b{font:800 34px Archivo,sans-serif;color:var(--acc2)}
+
+.empty{display:grid;place-items:center;text-align:center;min-height:280px;border:2px dashed var(--line);border-radius:22px;padding:32px;background:var(--soft2)}
+.empty svg{width:120px;height:120px;margin-bottom:14px}
+
+.mis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mis button{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:grid;gap:4px;transition:transform .25s var(--ease),box-shadow .25s,border-color .2s}
+.mis button:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.mis button b{font:800 34px Archivo,sans-serif;color:var(--tq2)}
 .mis button span{color:var(--mut);font-size:14px}
-.mis button:hover,.mis button.on,.mis button:focus-visible{border-color:var(--or);box-shadow:0 0 0 2px var(--or)}
 .mis button em{font-style:normal;font-size:13px;font-weight:600;color:var(--or)}
+.mis button.on,.mis button:focus-visible{border-color:var(--or);box-shadow:0 0 0 2px var(--or)}
 .mp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,3vw,32px);align-items:start}
-.mp h3{font-size:24px}
 .big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
-.big b{font:800 clamp(40px,6vw,60px)/1 Archivo,sans-serif;color:var(--acc2);white-space:nowrap}
+.big b{font:800 clamp(40px,6vw,60px)/1 Archivo,sans-serif;color:var(--tq2);white-space:nowrap}
 .big span{color:var(--mut)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:8px;margin-top:14px}
-.stats div{background:var(--soft);border-radius:10px;padding:10px 12px}
+.stats div{background:var(--soft);border-radius:12px;padding:10px 12px}
 .stats b{display:block;font:700 20px Archivo,sans-serif;white-space:nowrap}
 .stats span{font-size:13px;color:var(--mut)}
-.trow{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;align-items:center;margin-top:8px;font-size:14px}
 .ttrack{position:relative;height:30px;background:linear-gradient(90deg,#d8eef8,#fff 60%,#fde3cf);border-radius:8px}
 .tbar{position:absolute;top:8px;height:14px;border-radius:7px}
-.tlab{position:absolute;top:6px;font-size:12px;font-weight:600;white-space:nowrap}
 .map{background:var(--soft);border-radius:14px;padding:10px}
 .map svg{width:100%;height:auto;display:block}
 .cap{font-size:13px;color:var(--mut);margin:8px 4px 0}
-.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px}
-.links a{display:block;text-decoration:none;background:var(--soft);border-radius:12px;padding:14px 16px;color:var(--ink)}
-.links a:hover{background:var(--line)}
-.links b{display:block;color:var(--acc2)}
-.note{color:var(--mut);font-size:14px;margin-top:14px}
-footer{background:var(--soft);color:var(--mut);font-size:14px}
-footer h3{color:var(--ink);margin-bottom:10px;font-size:17px}
-footer.band{padding-block:18px}
-@media(max-width:900px){.hero,.mat,.goal{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:900px){.mp{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.figs{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.seg button{padding:9px 11px;font-size:14px}nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}nav a{flex:none;padding:7px 10px;font-size:14px;white-space:nowrap}.mis{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}.mis button{padding:12px 10px}.mis button b{font-size:24px}.mis button span{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats b{font-size:17px}.layer{grid-template-columns:minmax(0,1fr)}.brand span{display:none}.fig{grid-template-columns:90px minmax(0,1fr)}.fig img{width:90px;height:160px}}
+
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fig{display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;align-items:start;background:var(--soft2);border:1px solid var(--line);border-radius:22px;padding:18px}
+.fig img{width:130px;height:232px;object-fit:cover;border-radius:65px 65px 16px 16px;border:3px solid #fff;box-shadow:0 0 0 2px var(--or)}
+.fig h3{font-size:28px;color:var(--tq2)}
+.fig dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0 0;font-size:15px}
+.fig dt{color:var(--mut)}.fig dd{margin:0;font-weight:500}
+
+footer{background:var(--deep);color:#cfe7e7;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:28px}
+footer h3{color:#fff;font-size:16px;margin-bottom:10px}
+footer a{color:#fff;text-decoration:none}
+footer a:hover{color:#ffd2ad}
+footer .logo{background:#fff;border-radius:12px;padding:10px 12px;display:inline-block}
+footer .logo img{width:200px;height:auto;display:block}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.legal{border-top:1px solid #ffffff1f;margin-top:8px;padding-top:16px;grid-column:1/-1;color:#9cc4c4}
+
+@media(max-width:960px){.hw{grid-template-columns:repeat(2,minmax(0,1fr))}.hw .item,.hw .item:nth-child(n+4){grid-column:span 1}.hw .item:last-child{grid-column:1/-1}.hw .item:nth-child(n+4) .ph{aspect-ratio:16/10}.hgrid,.mat,.goal,.mp{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,auto))}footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:760px){.cards3,.figs{grid-template-columns:minmax(0,1fr)}.timeline{grid-template-columns:minmax(0,1fr);gap:14px}.timeline::before{left:23px;right:auto;top:10px;bottom:10px;width:3px;height:auto;background:linear-gradient(var(--tq),var(--or))}.step{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;text-align:left;align-items:center;padding:0}.step i{margin:0}}
+@media(max-width:600px){.brand span:last-child{display:none}nav a{padding:7px 10px;font-size:14px}.hw{grid-template-columns:minmax(0,1fr)}.hw .item:last-child{grid-column:auto}.mis{gap:8px}.mis button{padding:12px}.mis button b{font-size:24px}.mis button span{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats b{font-size:17px}.layer{grid-template-columns:minmax(0,1fr)}.fig{grid-template-columns:96px minmax(0,1fr)}.fig img{width:96px;height:172px}.seg button{padding:9px 12px;font-size:14px}footer .wrap{grid-template-columns:minmax(0,1fr)}.count div{min-width:0;flex:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 
 <header><div class="bar">
-  <a class="brand" href="#start"><i class="dot"></i><span>GLH Stratosphärenballon</span></a>
+  <a class="brand" href="#start"><span class="mark"><i></i><i></i><i></i></span><span>GLH Stratosphärenmission</span></a>
   <nav id="nav">
     <a href="#start">Start</a><a href="#team">Team</a><a href="#material">Material</a><a href="#ziel">Ziel</a><a href="#experimente">Experimente</a><a href="#missionen">Missionen</a><a href="#figuren">Figuren</a><a href="#ergebnisse">Ergebnisse</a>
   </nav>
 </div></header>
 
 <main>
-<section id="start" class="band"><div class="wrap hero">
-  <div>
-    <div class="logo">
-      <img src="glh-logo.png" alt="Logo des Gymnasiums Lüneburger Heide">
-      <small>MINT-Kurs Klasse 10 · Melbeck</small>
+<section id="start">
+  <div class="hero band"><div class="wrap hgrid">
+    <div>
+      <div class="pill"><i></i>Start geplant für Juni 2027</div>
+      <h1>Mit dem Wetterballon in die Stratosphäre</h1>
+      <p class="sub">Der MINT-Kurs Klasse 10 des Gymnasiums Lüneburger Heide schickt eine selbst gebaute Sonde bis in rund 30 km Höhe. An Bord: zwei 4K-Kameras, zwei Datenlogger und ein GPS-Tracker.</p>
+      <div class="cta"><a class="btn or" href="#material">Unsere Technik</a><a class="btn gh" href="#missionen">Mission 2026 ansehen</a></div>
+      <div class="count" id="count"></div>
     </div>
-    <h1>Mit dem Wetterballon in die Stratosphäre</h1>
-    <p class="lead">Wir schicken eine selbst gebaute Sonde an einem Wetterballon bis in über 30 km Höhe. Mit dabei: Kameras, Datenlogger und zwei GPS-Tracker.</p>
-    <div class="facts">
-      <div><b>Juni 2027</b><span>geplanter Start</span></div>
+    <div class="sky" id="sky"></div>
+  </div></div>
+  <div class="strip band" style="padding-block:22px"><div class="wrap">
+    <img src="glh-logo.png" alt="Logo des Gymnasiums Lüneburger Heide">
+    <div class="kpis">
       <div><b>ca. 30 km</b><span>Zielhöhe</span></div>
+      <div><b>−57 °C</b><span>erwartete Kälte</span></div>
       <div><b>8</b><span>im Team</span></div>
+      <div><b>28 430 m</b><span>Mission 2026</span></div>
     </div>
-    <a class="btn" href="#ziel">Zum Projektziel</a>
-  </div>
-  <div class="sky" id="sky"></div>
-</div></section>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="head"><div><h2>So läuft der Flug ab</h2><p class="sub">Typischer Ablauf eines Stratosphärenflugs, Zeiten ca.</p></div></div>
+    <div class="timeline">
+      <div class="step"><i>1</i><div><b>Start</b><span>Ballon mit Helium füllen, Sonde anhängen</span></div></div>
+      <div class="step"><i>2</i><div><b>Aufstieg</b><span>ca. 5 m/s, rund 1,5–2 Stunden</span></div></div>
+      <div class="step"><i>3</i><div><b>Platzen</b><span>in etwa 30 km Höhe</span></div></div>
+      <div class="step"><i>4</i><div><b>Fallschirm</b><span>bremst die Sonde zur Erde</span></div></div>
+      <div class="step"><i>5</i><div><b>Bergung</b><span>per GPS finden und auswerten</span></div></div>
+    </div>
+  </div></div>
+  <div class="band" style="padding-top:0"><div class="wrap cards3">
+    <a class="feat" href="#material"><svg viewBox="0 0 44 44"><rect x="4" y="12" width="36" height="24" rx="6" fill="#eef9f8" stroke="#0aa3a3" stroke-width="2.5"/><circle cx="22" cy="24" r="7" fill="#0aa3a3"/><circle cx="22" cy="24" r="3" fill="#fff"/><rect x="10" y="8" width="10" height="5" rx="2" fill="#ec7404"/></svg><h3>Technik an Bord</h3><p>Kameras, Datenlogger, GPS-Tracker und Stromversorgung mit echten Fotos.</p><span>Material ansehen →</span></a>
+    <a class="feat" href="#ziel"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="#eef9f8" stroke="#0aa3a3" stroke-width="2.5"/><circle cx="22" cy="22" r="10" fill="none" stroke="#0aa3a3" stroke-width="2.5"/><circle cx="22" cy="22" r="3.5" fill="#ec7404"/></svg><h3>Unser Ziel</h3><p>Messdaten und Aufnahmen aus der Stratosphäre, bis die Erdkrümmung sichtbar wird.</p><span>Mehr erfahren →</span></a>
+    <a class="feat" href="#missionen"><svg viewBox="0 0 44 44"><rect x="5" y="6" width="34" height="32" rx="6" fill="#eef9f8" stroke="#0aa3a3" stroke-width="2.5"/><path d="M10 30l8-9 6 5 10-12" fill="none" stroke="#ec7404" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Frühere Missionen</h3><p>Messwerte und Flugroute der Mission 2026 mit 28 430 m Höhe.</p><span>Zu den Missionen →</span></a>
+  </div></div>
+</section>
 
 <section id="team" class="band" hidden><div class="wrap">
-  <h2>Unser Team</h2>
-  <p>Der MINT-Kurs der Klasse 10 am GLH plant, baut und startet die Sonde gemeinsam.</p>
-  <div class="grid3" id="people"></div>
+  <div class="head"><div><h2>Unser Team</h2><p class="sub">Acht Leute, eine Mission: Jede und jeder kümmert sich um einen Teil der Technik.</p></div></div>
+  <div class="grid-team" id="people"></div>
 </div></section>
 
 <section id="material" class="band" hidden><div class="wrap">
-  <h2>Unser Material</h2>
-  <p id="matText"></p>
-  <div class="seg" role="group" aria-label="Ansicht wählen">
-    <button id="v_cut" aria-pressed="true">Blick in die Sonde</button>
-    <button id="v_all" aria-pressed="false">Alle Teile</button>
-    <button id="v_extra" aria-pressed="false">Zubehör</button>
+  <div class="head"><div><h2>Unser Material</h2><p class="sub" id="matText"></p></div>
+    <div class="seg" role="group" aria-label="Ansicht wählen">
+      <button id="v_hw" aria-pressed="true">Technik</button><button id="v_cut" aria-pressed="false">Blick in die Sonde</button><button id="v_all" aria-pressed="false">Flugkette</button><button id="v_extra" aria-pressed="false">Zubehör</button>
+    </div>
   </div>
-  <div class="mat">
-    <div class="box" id="box"></div>
-    <div><div class="list" id="list"></div><div class="card" id="info" style="margin-top:14px"></div></div>
-  </div>
+  <div id="pane" class="pane"></div>
 </div></section>
 
 <section id="ziel" class="band" hidden><div class="wrap goal">
   <div>
-    <h2>Unser Ziel</h2>
+    <div class="head"><h2>Unser Ziel</h2></div>
     <p>Wir wollen mit unserem Wetterballon bis in die Stratosphäre aufsteigen. Dort wollen wir Experimente durchführen, Messdaten sammeln und Foto- und Videoaufnahmen aus einer Höhe machen, die man sonst nur aus dem Flugzeug oder Weltall kennt.</p>
     <p>Der Ballon dehnt sich beim Aufstieg immer weiter aus, weil der Luftdruck sinkt. In etwa 30 km Höhe platzt er. Die Sonde fällt dann am Fallschirm zurück zur Erde und wir finden sie mit dem GPS-Tracker wieder.</p>
-    <p class="note">Höhen und Temperaturen sind typische Werte der Standardatmosphäre (ca.).</p>
+    <p class="cap">Höhen und Temperaturen sind typische Werte der Standardatmosphäre (ca.).</p>
   </div>
   <div class="layers">
-    <div class="layer" style="background:#042c33"><b>~30 km</b><span>Ballon platzt, Fallschirm öffnet sich</span></div>
-    <div class="layer" style="background:#07535c"><b>11–50 km</b><span>Stratosphäre: sehr dünne Luft, Ozonschicht, schwarzer Himmel</span></div>
+    <div class="layer" style="background:#032a30"><b>~30 km</b><span>Ballon platzt, Fallschirm öffnet sich</span></div>
+    <div class="layer" style="background:#064e56"><b>11–50 km</b><span>Stratosphäre: sehr dünne Luft, Ozonschicht, schwarzer Himmel</span></div>
     <div class="layer" style="background:#077a80"><b>~11 km</b><span>Tropopause: kälteste Stelle, etwa −56 °C</span></div>
     <div class="layer" style="background:#0aa3a3"><b>0–11 km</b><span>Troposphäre: hier entsteht das Wetter</span></div>
-    <div class="layer" style="background:#3b7a3a"><b>Start</b><span>Melbeck, Lüneburger Heide</span></div>
+    <div class="layer" style="background:#ec7404"><b>Start</b><span>Melbeck, Lüneburger Heide</span></div>
   </div>
 </div></section>
 
 <section id="experimente" class="band" hidden><div class="wrap">
-  <h2>Unsere Experimente</h2>
-  <div class="empty"><div><h3>Experimente kommen noch</h3><p style="margin:8px auto 0">Wir planen gerade, welche Experimente mit in die Sonde kommen. Bald steht hier mehr.</p></div></div>
+  <div class="head"><h2>Unsere Experimente</h2></div>
+  <div class="empty"><div><h3>Experimente kommen noch</h3><p style="margin:8px auto 0;color:var(--mut)">Wir planen gerade, welche Experimente mit in die Sonde kommen. Bald steht hier mehr.</p></div></div>
 </div></section>
 
 <section id="missionen" class="band" hidden><div class="wrap">
-  <h2>Frühere Missionen</h2>
-  <p>Wetterballon-Missionen aus den letzten Jahren. Tippe auf ein Jahr für mehr Infos.</p>
+  <div class="head"><div><h2>Frühere Missionen</h2><p class="sub">Wetterballon-Missionen aus den letzten Jahren. Tippe auf ein Jahr für mehr Infos.</p></div></div>
   <div class="mis" id="mis">
     <button data-y="2026"><b>2026</b><span>Wetterballon-Mission</span><em>28 430 m Höhe</em></button>
     <button data-y="2025"><b>2025</b><span>Wetterballon-Mission</span><em>Infos folgen</em></button>
     <button data-y="2024"><b>2024</b><span>Wetterballon-Mission</span><em>Infos folgen</em></button>
   </div>
-  <div class="card" id="misInfo" style="margin-top:14px" hidden></div>
+  <div class="card" id="misInfo" style="margin-top:14px"></div>
 </div></section>
 
 <section id="figuren" class="band" hidden><div class="wrap">
-  <h2>Unsere Figuren</h2>
-  <p>Anja und Berndt sind die Maskottchen unserer Mission.</p>
+  <div class="head"><div><h2>Unsere Figuren</h2><p class="sub">Anja und Berndt sind die Maskottchen unserer Mission.</p></div></div>
   <div class="figs">
     <div class="fig"><img src="anja.jpg" alt="Spielfigur Anja mit gelber Weste und der Aufschrift Wetter-Ballon"><div><h3>Anja</h3>
       <dl><dt>Aufschrift</dt><dd>„Wetter-Ballon“</dd><dt>Haare</dt><dd>braun</dd><dt>Outfit</dt><dd>gelbes Shirt, lila Hose, gelbe Weste</dd><dt>Im Team</dt><dd>Maskottchen</dd></dl></div></div>
@@ -218,172 +290,152 @@ footer.band{padding-block:18px}
 </div></section>
 
 <section id="ergebnisse" class="band" hidden><div class="wrap">
-  <h2>Ergebnisse</h2>
+  <div class="head"><h2>Ergebnisse</h2></div>
   <div class="empty"><div>
-    <svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="66" fill="#fff" stroke="var(--line)" stroke-width="3"/><ellipse cx="70" cy="48" rx="24" ry="28" fill="var(--acc)"/><path d="M70 76 L70 100" stroke="var(--mut)" stroke-width="2"/><rect x="60" y="100" width="20" height="16" rx="3" fill="var(--mut)"/></svg>
+    <svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="66" fill="#fff" stroke="#d6ecea" stroke-width="3"/><ellipse cx="70" cy="48" rx="24" ry="28" fill="#0aa3a3"/><path d="M70 76V100" stroke="#55707a" stroke-width="2"/><rect x="60" y="100" width="20" height="16" rx="3" fill="#ec7404"/></svg>
     <h3>Hier ist leider noch nichts zu sehen</h3>
-    <p style="margin:8px auto 0">Unsere Daten, Fotos und Videos gibt es erst nach der Landung der Sonde. Schau nach dem Start im Juni wieder vorbei!</p>
+    <p style="margin:8px auto 0;color:var(--mut)">Unsere Daten, Fotos und Videos gibt es erst nach der Landung der Sonde. Schau nach dem Start im Juni wieder vorbei!</p>
   </div></div>
 </div></section>
 </main>
 
 <footer class="band"><div class="wrap">
-  <h3>Links</h3>
-  <div class="links">
-    <a href="https://www.glh.de" target="_blank" rel="noopener"><b>Gymnasium Lüneburger Heide</b>www.glh.de</a>
-    <a href="https://www.stratoflights.com" target="_blank" rel="noopener"><b>Stratoflights</b>www.stratoflights.com</a>
-  </div>
-  <p class="note">MINT-Kurs Klasse 10 · Gymnasium Lüneburger Heide, Melbeck</p>
+  <div><span class="logo"><img src="glh-logo.png" alt="Gymnasium Lüneburger Heide"></span><p style="margin-top:14px">Stratosphärenmission des MINT-Kurses Klasse 10 am Gymnasium Lüneburger Heide in Melbeck.</p></div>
+  <div><h3>Seiten</h3><ul><li><a href="#team">Team</a></li><li><a href="#material">Material</a></li><li><a href="#missionen">Missionen</a></li><li><a href="#ergebnisse">Ergebnisse</a></li></ul></div>
+  <div><h3>Links</h3><ul><li><a href="https://www.glh.de" target="_blank" rel="noopener">Gymnasium Lüneburger Heide ↗</a></li><li><a href="https://www.stratoflights.com" target="_blank" rel="noopener">Stratoflights ↗</a></li></ul></div>
+  <div class="legal">Ein Schulprojekt. Kontakt über das Gymnasium Lüneburger Heide.</div>
 </div></footer>
 
 <script>
 {
-const people=[["S. Ahrens","Lehrkraft","#063c44"],["Mats P.","Website","#0aa3a3"],["Sophie V.","GPS","#077a80"],["Friedrich Z.","GPS","#077a80"],["Theo S.","Datenlogger","#2a8fbd"],["Johan J.","Datenlogger","#2a8fbd"],["Fiete A.","Datenlogger","#2a8fbd"],["Johannes G.","Kamera","#3b7a3a"]];
-document.getElementById('people').innerHTML=people.map(([n,role,c])=>`<div class="card person"><div class="av" style="background:${c}">${n.split(' ').map(w=>w[0]).join('')}</div><div><h3>${n}</h3><p>${role}</p></div></div>`).join('');
-
 const SF='https://www.stratoflights.com/shop/';
-const cut=[
- {id:'cam',name:'Action-Kamera',q:'2×',c:'#2b2f3a',sub:'Wolfgang Action Cam',txt:'Zwei Kameras filmen den ganzen Flug: eine schaut zur Seite auf den Horizont und die Erdkrümmung, die andere nach unten auf die Landschaft.'},
- {id:'log',name:'Datenlogger',q:'2×',c:'#2a8fbd',sub:'Temperatur, Luftdruck u. a.',txt:'Die Datenlogger speichern während des Fluges laufend Messwerte wie Temperatur, Luftdruck und Luftfeuchtigkeit. Zwei Stück, damit wir auch Daten haben, falls einer ausfällt.'},
- {id:'gps',name:'GPS-Tracker SPOT Trace',q:'1×',c:'#0aa3a3',sub:'Ortung per Satellit',txt:'Der SPOT Trace sendet über Satellit die Position der Sonde, auch dort, wo es kein Handynetz gibt.',url:SF+'spot-trace/'},
- {id:'fin',name:'GPS-Tracker STRATOfinder',q:'1×',c:'#ec7404',sub:'4G-Tracker aus dem Komplettset',txt:'Der zweite Tracker sendet die Position über das Handynetz. Mit zwei Trackern finden wir die Sonde sicherer wieder.',spec:[['Gewicht','96 g inkl. Akku'],['Maße','75 × 45 × 21 mm'],['Akku','3.000 mAh, 24–72 h'],['Genauigkeit','ca. 5 m']],url:SF+'gps-tracker-stratofinder/'},
- {id:'bat',name:'Lithium-Batterie',q:'2×',c:'#3b7a3a',sub:'Strom für die Geräte',txt:'Lithium-Batterien funktionieren auch bei großer Kälte gut, deshalb versorgen sie unsere Geräte bis in die Stratosphäre.'}
+const people=[["S. Ahrens","Lehrkraft","#053a41"],["Mats P.","Website","#ec7404"],["Sophie V.","GPS","#077a80"],["Friedrich Z.","GPS","#077a80"],["Theo S.","Datenlogger","#0aa3a3"],["Johan J.","Datenlogger","#0aa3a3"],["Fiete A.","Datenlogger","#0aa3a3"],["Johannes G.","Kamera","#2a7fa8"]];
+document.getElementById('people').innerHTML=people.map(([n,r,c])=>`<div class="card person"><div class="av" style="background:${c}">${n.split(' ').map(w=>w[0]).join('')}</div><div><h3>${n}</h3><span class="chip" style="background:${c}1a;color:${c}">${r}</span></div></div>`).join('');
+
+const target=new Date(2027,5,1),days=Math.max(0,Math.ceil((target-new Date())/864e5));
+document.getElementById('count').innerHTML=`<div><b>${days}</b><span>Tage bis Juni 2027</span></div><div><b>${Math.round(days/7)}</b><span>Wochen</span></div><div><b>~30</b><span>km Zielhöhe</span></div>`;
+
+const hw=[
+ {id:'cam',img:'img/kamera.jpg',name:'Action-Kamera',q:'2×',tag:'Kamera',sub:'Wolfang 4K',txt:'Zwei Kameras filmen den ganzen Flug: eine schaut zur Seite auf Horizont und Erdkrümmung, die andere nach unten auf die Landschaft.',spec:[['Auflösung','4K-Video, Fotos bis 24 MP'],['Display','Touchscreen hinten']]},
+ {id:'log',img:'img/datenlogger.jpg',name:'Datenlogger',q:'2×',tag:'Messung',sub:'von Stratoflights, mit Display',txt:'Die Datenlogger speichern laufend Messwerte wie Temperatur, Luftdruck, Höhe und Position auf einer SD-Karte. Ein Sensor hängt am Kabel außen an der Sonde.',spec:[['Speicher','SD-Karte'],['Ortung','GNSS (GPS)'],['Strom','9-V-Lithium-Batterie']]},
+ {id:'gps',img:'img/gps.jpg',name:'GPS-Tracker',q:'1×',tag:'Ortung',sub:'STRATOfinder von Stratoflights',txt:'Der Tracker sendet die Position der Sonde über das Handynetz. So finden wir sie nach der Landung wieder.',spec:[['Netz','4G'],['Gewicht','96 g inkl. Akku'],['Maße','75 × 45 × 21 mm'],['Genauigkeit','ca. 5 m']],url:SF+'gps-tracker-stratofinder/'},
+ {id:'pb',img:'img/powerbank.jpg',name:'Powerbank',q:'2×',tag:'Strom',sub:'Ledlenser, mit USB-Kabel',txt:'Die beiden Powerbanks versorgen die Kameras mit Strom, damit sie den ganzen Flug lang filmen können.',spec:[['Anschluss','USB']]},
+ {id:'bat',img:'img/batterie.jpg',name:'9-V-Lithium-Batterie',q:'2×',tag:'Strom',sub:'Varta Ultra Lithium, mit Stecker',txt:'Je eine Batterie versorgt einen Datenlogger. Lithium-Batterien arbeiten auch bei großer Kälte zuverlässig, normale Alkaline-Batterien schwächeln da.',spec:[['Spannung','9 V'],['Typ','Lithium'],['Anschluss','Hohlstecker-Kabel']]}
 ];
 const all=[
- {id:'bal',name:'Wetterballon',q:'1×',c:'#f4f6f6',sub:'Naturkautschuk-Latex, mit Helium gefüllt',txt:'Der Ballon trägt alles nach oben. Weil der Luftdruck sinkt, dehnt er sich immer weiter aus und platzt schließlich. Beim Komplettset gibt es ihn in vier Größen.',spec:[['Größen','800, 1600, 2000 oder 3000 g'],['Platzhöhe','ca. 30–40 km je nach Größe'],['Platzdurchmesser','ca. 7,5–14 m'],['Aufstieg','4–5 m/s']],url:SF+'wetterballon-komplettset/'},
- {id:'sch',name:'Spezialschnur',q:'1×',c:'#7a8a8c',sub:'verbindet Ballon, Fallschirm und Sonde',txt:'Die Schnur hält alles zusammen, reißt aber bei Bedarf, wie es die Luftfahrtvorschriften verlangen.',spec:[['Material','Polyethylen'],['Länge','50 m'],['Durchmesser','1 mm'],['Reißfestigkeit','ca. 180 N']],url:SF+'spezialschnur/'},
- {id:'fal',name:'Fallschirm',q:'1×',c:'#0aa3a3',sub:'Ripstop-Nylon',txt:'Nach dem Platzen des Ballons bremst der Fallschirm die Sonde, damit sie sanft landet.',spec:[['Fallschirm 800','107 cm, 70 g'],['Fallschirm 2500','130 cm, 80 g']],url:SF+'fallschirm/'},
- {id:'son',name:'Styroporsonde',q:'1×',c:'#e9ecef',sub:'mit 2 Stabilitätsflügeln',txt:'Die leichte Box schützt die Technik vor Kälte und Stößen. Die Flügel an der Seite verringern das Drehen, damit die Videos ruhiger werden.',spec:[['Außen','22 × 22 × 18 cm'],['Innen','16 × 16 × 13 cm'],['Wandstärke','ca. 3 cm'],['Gewicht','ca. 200 g']],url:SF+'styroporsonde/'}
+ {id:'bal',name:'Wetterballon',q:'1×',sub:'Naturkautschuk-Latex, mit Helium gefüllt',txt:'Der Ballon trägt alles nach oben. Weil der Luftdruck sinkt, dehnt er sich immer weiter aus und platzt schließlich.',spec:[['Größen im Set','800, 1600, 2000 oder 3000 g'],['Platzhöhe','ca. 30–40 km'],['Platzdurchmesser','ca. 7,5–14 m'],['Aufstieg','4–5 m/s']],url:SF+'wetterballon-komplettset/'},
+ {id:'sch',name:'Spezialschnur',q:'1×',sub:'verbindet Ballon, Fallschirm und Sonde',txt:'Die Schnur hält alles zusammen, reißt aber bei Bedarf, wie es die Luftfahrtvorschriften verlangen.',spec:[['Material','Polyethylen'],['Länge','50 m'],['Reißfestigkeit','ca. 180 N']],url:SF+'spezialschnur/'},
+ {id:'fal',name:'Fallschirm',q:'1×',sub:'Ripstop-Nylon',txt:'Nach dem Platzen des Ballons bremst der Fallschirm die Sonde, damit sie sanft landet.',spec:[['Fallschirm 800','107 cm, 70 g'],['Fallschirm 2500','130 cm, 80 g']],url:SF+'fallschirm/'},
+ {id:'son',name:'Styroporsonde',q:'1×',sub:'mit 2 Stabilitätsflügeln',txt:'Die leichte Box schützt die Technik vor Kälte und Stößen. Die Flügel verringern das Drehen, damit die Videos ruhiger werden.',spec:[['Außen','22 × 22 × 18 cm'],['Innen','16 × 16 × 13 cm'],['Gewicht','ca. 200 g']],url:SF+'styroporsonde/'}
 ];
 const extra=[
- {id:'pack',name:'Batterypack',q:'1×',c:'#3b7a3a',sub:'Strom für die Kamera',txt:'Anders als normale Powerbanks arbeitet das Batterypack auch bei der Kälte in der Stratosphäre.',spec:[['Kapazität','3.400 mAh'],['Gewicht','88 g'],['Schutz','IP65']],url:SF+'batterypack/'},
- {id:'hand',name:'Handschuhe',q:'2 Paar',c:'#f4f6f6',sub:'Baumwolle',txt:'Beim Befüllen schützen die Handschuhe die empfindliche Haut des Ballons vor Fingernägeln und Hautfett.',url:SF+'handschuhe/'},
- {id:'tape',name:'Tesa Gewebeband',q:'1×',c:'#e9ecef',sub:'25 m × 50 mm, weiß',txt:'Damit wird die Sonde verschlossen und alles innen festgeklebt.',url:SF+'tesa-gewebeband/'},
- {id:'book',name:'Wetterballon-Handbuch',q:'1×',c:'#077a80',sub:'gedruckt und als eBook',txt:'Fast 100 Seiten Schritt-für-Schritt-Anleitung für die ganze Mission, vom Bauen bis zum Wiederfinden.',url:SF+'wetterballon-handbuch/'},
- {id:'he',name:'Helium',q:'',c:'#d9f6f4',sub:'nicht im Set enthalten',txt:'Das Gas für den Ballon gehört nicht zum Komplettset und kommt von einem Gashändler oder aus dem Baumarkt.'}
+ {id:'hand',name:'Handschuhe',q:'2 Paar',sub:'Baumwolle',txt:'Beim Befüllen schützen die Handschuhe die empfindliche Haut des Ballons.',url:SF+'handschuhe/'},
+ {id:'tape',name:'Tesa Gewebeband',q:'1×',sub:'25 m × 50 mm, weiß',txt:'Damit wird die Sonde verschlossen und alles innen festgeklebt.',url:SF+'tesa-gewebeband/'},
+ {id:'book',name:'Wetterballon-Handbuch',q:'1×',sub:'gedruckt und als eBook',txt:'Fast 100 Seiten Schritt-für-Schritt-Anleitung für die ganze Mission.',url:SF+'wetterballon-handbuch/'},
+ {id:'he',name:'Helium',q:'',sub:'nicht im Set enthalten',txt:'Das Gas für den Ballon gehört nicht zum Komplettset und kommt vom Gashändler oder aus dem Baumarkt.'}
 ];
 const icons={
- cam:'<rect x="3" y="8" width="22" height="14" rx="3" fill="#2b2f3a"/><circle cx="14" cy="15" r="5" fill="#111"/><circle cx="14" cy="15" r="2.5" fill="#1aa6a8"/>',
- log:'<rect x="4" y="5" width="20" height="18" rx="3" fill="#2a8fbd"/><rect x="7" y="9" width="14" height="6" rx="1" fill="#0b2e33"/><circle cx="9" cy="19" r="1.6" fill="#5ef08a"/>',
- gps:'<rect x="6" y="4" width="16" height="20" rx="3" fill="#0aa3a3"/><circle cx="14" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2"/>',
- fin:'<rect x="5" y="6" width="18" height="16" rx="3" fill="#ec7404"/><path d="M14 9a4 4 0 0 1 4 4c0 3-4 6-4 6s-4-3-4-6a4 4 0 0 1 4-4z" fill="#fff"/>',
- bat:'<rect x="9" y="3" width="10" height="3" rx="1" fill="#888"/><rect x="7" y="6" width="14" height="19" rx="3" fill="#3b7a3a"/><text x="14" y="19" font-size="8" text-anchor="middle" fill="#fff" font-weight="800">Li</text>',
  bal:'<ellipse cx="14" cy="11" rx="8" ry="9" fill="#fff" stroke="#9fb3b5"/><path d="M14 20v6" stroke="#7a8a8c"/>',
  sch:'<path d="M4 22c6-14 14 4 20-12" fill="none" stroke="#7a8a8c" stroke-width="2.5" stroke-linecap="round"/>',
  fal:'<path d="M3 14Q14 0 25 14Z" fill="#0aa3a3"/><path d="M4 14l10 10 10-10" fill="none" stroke="#7a8a8c"/>',
  son:'<path d="M1 12h6M21 12h6" stroke="#b8c4c6" stroke-width="3"/><rect x="6" y="6" width="16" height="16" rx="2" fill="#fff" stroke="#9fb3b5"/>',
- pack:'<rect x="4" y="9" width="20" height="10" rx="3" fill="#3b7a3a"/><rect x="24" y="12" width="2" height="4" fill="#888"/>',
  hand:'<path d="M8 25V12a2 2 0 0 1 4 0V6a2 2 0 0 1 4 0v6a2 2 0 0 1 4 0v4l2-2a2 2 0 0 1 3 3l-5 8H8z" fill="#fff" stroke="#9fb3b5"/>',
  tape:'<circle cx="14" cy="14" r="10" fill="#e9ecef" stroke="#9fb3b5"/><circle cx="14" cy="14" r="4" fill="#fff" stroke="#9fb3b5"/>',
  book:'<rect x="6" y="4" width="16" height="20" rx="2" fill="#077a80"/><ellipse cx="14" cy="12" rx="3.5" ry="4" fill="#fff"/>',
- he:'<rect x="9" y="7" width="10" height="18" rx="4" fill="#9fb3b5"/><rect x="12" y="3" width="4" height="4" fill="#4d6b70"/><text x="14" y="19" font-size="7" text-anchor="middle" fill="#fff" font-weight="800">He</text>'
+ he:'<rect x="9" y="7" width="10" height="18" rx="4" fill="#9fb3b5"/><rect x="12" y="3" width="4" height="4" fill="#55707a"/><text x="14" y="19" font-size="7" text-anchor="middle" fill="#fff" font-weight="800">He</text>'
 };
-const ic=id=>`<svg class="ic" viewBox="0 0 28 28" aria-hidden="true">${icons[id]}</svg>`;
+const vis=it=>it.img?`<img class="thumb" src="${it.img}" alt="">`:`<svg class="ic" viewBox="0 0 28 28" aria-hidden="true">${icons[it.id]||''}</svg>`;
+const specs=it=>it.spec?`<dl class="spec">${it.spec.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`:'';
+const link=it=>it.url?`<a class="more" href="${it.url}" target="_blank" rel="noopener">Bei Stratoflights ansehen ↗</a>`:'';
+
+const hwHtml=()=>`<div class="hw">${hw.map(it=>`<article class="item"><div class="ph"><img src="${it.img}" alt="${it.name}: ${it.sub}" loading="lazy"><span class="qty">${it.q}</span><span class="tag">${it.tag}</span></div><div class="ib"><h3>${it.name}</h3><small>${it.sub}</small><p>${it.txt}</p>${specs(it)}${link(it)}</div></article>`).join('')}</div>`;
 
 const svgCut=()=>{
- let s='<svg viewBox="0 0 500 500" role="img" aria-label="Draufsicht in die Sonde"><rect x="4" y="4" width="492" height="492" rx="18" fill="#f4f6f6" stroke="#b8c4c6" stroke-width="2"/><rect x="30" y="30" width="440" height="440" rx="8" fill="#dfe6e7"/>';
- for(let i=0;i<60;i++){s+=`<circle cx="${40+(i*73)%420}" cy="${40+(i*131)%420}" r="2" fill="#c9d3d4"/>`}
- const pos={cam:[[48,48,150,110],[302,302,150,110]],log:[[302,48,150,90],[48,362,150,90]],gps:[[178,172,144,72]],fin:[[178,256,144,72]],bat:[[48,190,90,106],[362,190,90,106]]};
- cut.forEach(it=>pos[it.id].forEach(([x,y,w,h],k)=>{
-  s+=`<g class="it" data-id="${it.id}"><rect class="hl" x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${it.c}" stroke="#0003" stroke-width="2"/><rect x="${x+6}" y="${y+6}" width="${w-12}" height="8" rx="4" fill="#ffffff22"/>`;
-  if(it.id==='cam'){const lx=k?x+w-10:x-6;s+=`<rect x="${lx}" y="${y+35}" width="16" height="40" rx="4" fill="#111"/><circle cx="${x+w/2}" cy="${y+h/2}" r="26" fill="#111"/><circle cx="${x+w/2}" cy="${y+h/2}" r="15" fill="#1aa6a8"/><circle cx="${x+w/2-5}" cy="${y+h/2-5}" r="4" fill="#fff9"/>`}
-  if(it.id==='log'){s+=`<rect x="${x+18}" y="${y+28}" width="${w-36}" height="26" rx="4" fill="#0b2e33"/><text x="${x+w/2}" y="${y+47}" fill="#7ff0e8" font-size="15" text-anchor="middle" font-family="monospace">-21.4°C</text><circle cx="${x+24}" cy="${y+h-18}" r="5" fill="#5ef08a"/>`}
-  if(it.id==='gps'){s+=`<circle cx="${x+34}" cy="${y+36}" r="14" fill="none" stroke="#fff" stroke-width="3"/><circle cx="${x+34}" cy="${y+36}" r="4" fill="#fff"/><text x="${x+90}" y="${y+42}" fill="#fff" font-size="16" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700">SPOT</text>`}
-  if(it.id==='fin'){s+=`<path d="M${x+34} ${y+18}a12 12 0 0 1 12 12c0 9-12 20-12 20s-12-11-12-20a12 12 0 0 1 12-12z" fill="#fff"/><circle cx="${x+34}" cy="${y+30}" r="4" fill="#ec7404"/><text x="${x+92}" y="${y+42}" fill="#fff" font-size="16" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700">4G</text>`}
-  if(it.id==='bat'){s+=`<rect x="${x+w/2-12}" y="${y-8}" width="24" height="12" rx="3" fill="#888"/><text x="${x+w/2}" y="${y+h/2+6}" fill="#fff" font-size="18" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800">Li</text>`}
-  s+='</g>';
- }));
+ let s='<svg viewBox="0 0 500 500" role="img" aria-label="Draufsicht in die Sonde"><rect x="4" y="4" width="492" height="492" rx="18" fill="#f8fbfb" stroke="#b8c4c6" stroke-width="2"/><rect x="30" y="30" width="440" height="440" rx="8" fill="#dfe8e8"/>';
+ for(let i=0;i<60;i++){s+=`<circle cx="${40+(i*73)%420}" cy="${40+(i*131)%420}" r="2" fill="#cad6d6"/>`}
+ const g=(id,inner)=>`<g class="it" data-id="${id}">${inner}</g>`;
+ const cam=(x,y,k)=>g('cam',`<rect class="hl" x="${x}" y="${y}" width="150" height="110" rx="12" fill="#2b2f36" stroke="#0003" stroke-width="2"/><rect x="${k?x+140:x-6}" y="${y+36}" width="16" height="38" rx="4" fill="#111"/><circle cx="${x+95}" cy="${y+55}" r="27" fill="#111"/><circle cx="${x+95}" cy="${y+55}" r="16" fill="#1aa6a8"/><circle cx="${x+89}" cy="${y+49}" r="4" fill="#fff9"/><text x="${x+16}" y="${y+96}" fill="#8a929c" font-size="14" font-family="Archivo,sans-serif" font-weight="700">4K</text>`);
+ const log=(x,y)=>g('log',`<rect class="hl" x="${x}" y="${y}" width="150" height="96" rx="10" fill="#1d2126" stroke="#0003" stroke-width="2"/><rect x="${x+14}" y="${y+14}" width="68" height="56" rx="4" fill="#0b2e33"/><text x="${x+48}" y="${y+47}" fill="#7ff0e8" font-size="12" text-anchor="middle" font-family="monospace">-21°C</text><rect x="${x+98}" y="${y+16}" width="36" height="24" rx="3" fill="#123a6b"/><rect x="${x+98}" y="${y+50}" width="36" height="26" rx="3" fill="#123a6b"/>`);
+ const pb=(x,y,h)=>g('pb',`<rect class="hl" x="${x}" y="${y}" width="56" height="${h}" rx="26" fill="#1d2126" stroke="#0003" stroke-width="2"/><circle cx="${x+28}" cy="${y+26}" r="11" fill="#1d2126" stroke="#3ee07a" stroke-width="4"/>`);
+ const bat=(x,y)=>g('bat',`<rect class="hl" x="${x}" y="${y}" width="44" height="72" rx="5" fill="#7d7470" stroke="#0003" stroke-width="2"/><rect x="${x}" y="${y}" width="44" height="14" rx="5" fill="#111"/><text x="${x+22}" y="${y+50}" fill="#fff" font-size="15" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800">9V</text>`);
+ const gps=g('gps',`<rect class="hl" x="190" y="190" width="120" height="120" rx="16" fill="#1d2126" stroke="#0003" stroke-width="2"/><rect x="226" y="236" width="48" height="28" rx="3" fill="#000"/><polygon points="250,240 260,246 260,256 250,262 240,256 240,246" fill="#fff"/>`);
+ s+=cam(48,48,0)+cam(302,302,1)+log(302,48)+log(48,356)+pb(48,176,170)+pb(396,152,140)+bat(126,220)+bat(330,214)+gps;
  return s+'</svg>';
 };
 const svgAll=()=>{
- const t=(x,y,l)=>`<text x="${x}" y="${y}" font-size="19" font-family="Inter,sans-serif" font-weight="600" fill="#0b2e33" paint-order="stroke" stroke="#e6f7f6" stroke-width="4">${l}</text>`;
- return `<svg viewBox="0 0 500 640" role="img" aria-label="Gesamtansicht: Ballon, Schnur, Fallschirm und Sonde">
+ const t=(x,y,l)=>`<text x="${x}" y="${y}" font-size="19" font-family="Inter,sans-serif" font-weight="600" fill="#0b2e33" paint-order="stroke" stroke="#eef9f8" stroke-width="4">${l}</text>`;
+ return `<svg viewBox="0 0 500 640" role="img" aria-label="Flugkette: Ballon, Schnur, Fallschirm und Sonde">
  <g class="it" data-id="bal"><ellipse class="hl" cx="220" cy="120" rx="95" ry="108" fill="#fdfefe" stroke="#9fb3b5" stroke-width="2"/><ellipse cx="185" cy="80" rx="22" ry="36" fill="#e6f7f6"/><path d="M208 226 h24 l-6 14 h-12z" fill="#c9d3d4"/></g>
  <g class="it" data-id="sch"><path class="hl" d="M220 240 V350 M220 410 V520" stroke="#7a8a8c" stroke-width="3" fill="none"/><rect x="200" y="240" width="40" height="280" fill="transparent"/></g>
  <g class="it" data-id="fal"><path class="hl" d="M160 375 Q220 310 280 375 Z" fill="#0aa3a3" stroke="#077a80" stroke-width="2"/><path d="M180 375 Q220 340 200 375 M240 375 Q220 340 260 375" fill="#077a80"/><path d="M162 375 L220 410 L278 375" stroke="#7a8a8c" stroke-width="2" fill="none"/></g>
- <g class="it" data-id="son"><path d="M175 540 h-52 v50 h52 M265 540 h52 v50 h-52" fill="#f4f6f6" stroke="#9fb3b5" stroke-width="2"/><rect class="hl" x="175" y="520" width="90" height="80" rx="8" fill="#f4f6f6" stroke="#9fb3b5" stroke-width="2"/><circle cx="220" cy="560" r="14" fill="#111"/><circle cx="220" cy="560" r="7" fill="#1aa6a8"/><text x="220" y="592" font-size="12" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" fill="#077a80">GLH</text></g>
+ <g class="it" data-id="son"><path d="M175 540 h-52 v50 h52 M265 540 h52 v50 h-52" fill="#f4f6f6" stroke="#9fb3b5" stroke-width="2"/><rect class="hl" x="175" y="520" width="90" height="80" rx="8" fill="#f4f6f6" stroke="#9fb3b5" stroke-width="2"/><circle cx="220" cy="560" r="14" fill="#111"/><circle cx="220" cy="560" r="7" fill="#1aa6a8"/><text x="220" y="592" font-size="12" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" fill="#ec7404">GLH</text></g>
  <path d="M318 120 H350 M282 365 H350 M226 300 H350 M320 560 H350" stroke="#0aa3a3" stroke-width="2"/>
  ${t(356,126,'Wetterballon')}${t(356,371,'Fallschirm')}${t(356,306,'Schnur')}${t(356,566,'Sonde')}</svg>`;
 };
-const svgExtra=()=>`<div class="tiles">${extra.map(it=>`<button class="tile" data-id="${it.id}"><svg viewBox="0 0 28 28" aria-hidden="true">${icons[it.id]}</svg><b>${it.name}</b></button>`).join('')}</div>`;
+const svgExtra=()=>`<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">${extra.map(it=>`<div data-id="${it.id}" class="it" style="background:#fff;border-radius:14px;padding:18px;display:grid;justify-items:center;gap:8px;text-align:center"><svg viewBox="0 0 28 28" width="64" height="64" aria-hidden="true">${icons[it.id]}</svg><b style="font-size:14px">${it.name}</b></div>`).join('')}</div>`;
 
-const box=document.getElementById('box'),list=document.getElementById('list'),info=document.getElementById('info'),mt=document.getElementById('matText');
-const views={cut:[cut,svgCut,'So sieht es aus, wenn man von oben in unsere Styroporbox schaut. Tippe auf ein Teil, um mehr zu erfahren.'],all:[all,svgAll,'So hängt alles zusammen: oben der Ballon, darunter Fallschirm und Sonde, verbunden mit der Spezialschnur.'],extra:[extra,svgExtra,'Diese Teile aus dem Komplettset brauchen wir beim Vorbereiten und Starten.']};
-let items=cut;
-const pick=id=>{const it=items.find(i=>i.id===id);
- document.querySelectorAll('#material [data-id]').forEach(e=>e.classList.toggle('on',e.dataset.id===id));
- info.innerHTML=`<div class="ih">${ic(it.id)}<div><h3>${it.q?it.q+' ':''}${it.name}</h3><p style="color:var(--mut);margin:2px 0 0">${it.sub}</p></div></div><p style="margin:12px 0 0">${it.txt}</p>${it.spec?`<dl class="spec">${it.spec.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`:''}${it.url?`<a class="more" href="${it.url}" target="_blank" rel="noopener">Bei Stratoflights ansehen ↗</a>`:''}`};
+const pane=document.getElementById('pane'),mt=document.getElementById('matText');
+const views={hw:[hw,null,'Diese Technik fliegt mit. Alle Fotos zeigen unsere echten Teile.'],cut:[hw,svgCut,'So sieht es aus, wenn man von oben in unsere Styroporbox schaut. Tippe auf ein Teil, um mehr zu erfahren.'],all:[all,svgAll,'So hängt alles zusammen: oben der Ballon, darunter Fallschirm und Sonde, verbunden mit der Spezialschnur.'],extra:[extra,svgExtra,'Diese Teile aus dem Stratoflights-Komplettset brauchen wir beim Vorbereiten und Starten.']};
+let items=hw;
+const pick=id=>{const it=items.find(i=>i.id===id);if(!it)return;
+ pane.querySelectorAll('[data-id]').forEach(e=>e.classList.toggle('on',e.dataset.id===id));
+ const info=document.getElementById('info');
+ info.innerHTML=`${it.img?`<img src="${it.img}" alt="${it.name}">`:''}<h3>${it.q?it.q+' ':''}${it.name}</h3><p style="color:var(--mut);margin:2px 0 0">${it.sub}</p><p style="margin:10px 0 0">${it.txt}</p>${specs(it)}${link(it)}`;
+ info.classList.remove('view');void info.offsetWidth;info.classList.add('view')};
 const view=v=>{const [arr,svg,txt]=views[v];items=arr;
- ['cut','all','extra'].forEach(k=>document.getElementById('v_'+k).setAttribute('aria-pressed',k===v));
- mt.textContent=txt;box.innerHTML=svg();
- list.innerHTML=items.map(it=>`<button data-id="${it.id}">${ic(it.id)}<span><b>${it.name}</b><small>${it.sub}</small></span><span class="qty">${it.q}</span></button>`).join('');
- document.querySelectorAll('#material [data-id]').forEach(e=>e.addEventListener('click',()=>pick(e.dataset.id)));
- pick(items[0].id)};
-['cut','all','extra'].forEach(k=>document.getElementById('v_'+k).addEventListener('click',()=>view(k)));
-view('cut');
+ Object.keys(views).forEach(k=>document.getElementById('v_'+k).setAttribute('aria-pressed',k===v));
+ mt.textContent=txt;
+ pane.innerHTML=svg?`<div class="mat view"><div class="box">${svg()}</div><div><div class="list">${arr.map(it=>`<button data-id="${it.id}">${vis(it)}<span><b>${it.name}</b><small>${it.sub}</small></span><span class="q">${it.q}</span></button>`).join('')}</div><div class="card info" id="info"></div></div></div>`:`<div class="view">${hwHtml()}</div>`;
+ if(svg){pane.querySelectorAll('[data-id]').forEach(e=>e.addEventListener('click',()=>pick(e.dataset.id)));pick(arr[0].id)}};
+Object.keys(views).forEach(k=>document.getElementById('v_'+k).addEventListener('click',()=>view(k)));
+view('hw');
 
 const sky=document.getElementById('sky');
-const draw=()=>{const W=sky.clientWidth,H=sky.clientHeight,top=24,bot=H-60,y=km=>bot-(bot-top)*km/35;
- let g=`<svg viewBox="0 0 ${W} ${H}">`;
- let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
- for(let i=0;i<70;i++){const sy=r()*y(14);g+=`<circle cx="${r()*W}" cy="${sy}" r="${r()*1.4+.3}" fill="#fff" opacity="${.3+r()*.6}"/>`}
- [[0,'Troposphäre'],[11,'Tropopause'],[20,'Stratosphäre'],[30,'Platzhöhe ~30 km']].forEach(([k,l])=>{g+=`<line x1="0" x2="${W}" y1="${y(k)}" y2="${y(k)}" stroke="#fff" stroke-opacity=".25" stroke-dasharray="4 6"/><text x="14" y="${y(k)-8}" fill="#fff" font-size="14" font-family="Inter,sans-serif">${l}${k&&k!==30?' · '+k+' km':''}</text>`});
- g+=`<path d="M0 ${H} Q${W*.25} ${H-70} ${W*.5} ${H-40} T${W} ${H-55} V${H}Z" fill="#2f6b34"/><path d="M0 ${H} Q${W*.3} ${H-38} ${W*.6} ${H-22} T${W} ${H-30} V${H}Z" fill="#3e8a3e"/>`;
+const draw=()=>{const W=sky.clientWidth,H=sky.clientHeight,top=28,bot=H-64,y=km=>bot-(bot-top)*km/35;
+ let g=`<svg viewBox="0 0 ${W} ${H}">`;let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+ for(let i=0;i<80;i++){const sy=r()*y(15);g+=`<circle cx="${r()*W}" cy="${sy}" r="${r()*1.3+.3}" fill="#fff" opacity="${.25+r()*.6}"/>`}
+ [[0,'Troposphäre'],[11,'Tropopause · 11 km'],[20,'Stratosphäre · 20 km'],[30,'Platzhöhe ~30 km']].forEach(([k,l])=>{g+=`<line x1="0" x2="${W}" y1="${y(k)}" y2="${y(k)}" stroke="#fff" stroke-opacity=".22" stroke-dasharray="3 7"/><text x="16" y="${y(k)-9}" fill="#fff" fill-opacity=".9" font-size="13" font-family="Inter,sans-serif" font-weight="500">${l}</text>`});
+ g+=`<path d="M0 ${H} Q${W*.25} ${H-74} ${W*.5} ${H-44} T${W} ${H-58} V${H}Z" fill="#1f5a3a"/><path d="M0 ${H} Q${W*.3} ${H-40} ${W*.6} ${H-24} T${W} ${H-32} V${H}Z" fill="#2f7a46"/>`;
  const bx=W*.66,by=y(24);
- g+=`<path d="M${bx} ${by+44} L${bx} ${by+110}" stroke="#fff" stroke-width="1.5"/><ellipse cx="${bx}" cy="${by}" rx="38" ry="46" fill="#fff"/><ellipse cx="${bx-12}" cy="${by-14}" rx="10" ry="16" fill="#d9f6f4"/><path d="M${bx} ${by+110} l-14 -18 h28z" fill="#0aa3a3"/><rect x="${bx-16}" y="${by+110}" width="32" height="26" rx="4" fill="#fff" stroke="#0aa3a3" stroke-width="3"/>`;
- g+=`<path d="M${W*.2} ${bot} C${W*.3} ${y(8)} ${W*.55} ${y(14)} ${bx} ${by+140}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 6"/><circle cx="${W*.2}" cy="${bot}" r="5" fill="#fff"/></svg>`;
+ g+=`<path d="M${W*.2} ${bot} C${W*.3} ${y(8)} ${W*.55} ${y(14)} ${bx} ${by+140}" fill="none" stroke="#ec7404" stroke-width="2.5" stroke-dasharray="6 7"/><circle cx="${W*.2}" cy="${bot}" r="6" fill="#ec7404" stroke="#fff" stroke-width="2"/>`;
+ g+=`<defs><radialGradient id="bg1" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfe9e7"/></radialGradient></defs><path d="M${bx} ${by+46} L${bx} ${by+112}" stroke="#fff" stroke-width="1.5"/><ellipse cx="${bx}" cy="${by}" rx="40" ry="48" fill="url(#bg1)"/><path d="M${bx} ${by+112} l-15 -18 h30z" fill="#0aa3a3"/><rect x="${bx-17}" y="${by+112}" width="34" height="27" rx="4" fill="#fff" stroke="#ec7404" stroke-width="3"/></svg>`;
  sky.innerHTML=g};
 const ro=new ResizeObserver(draw);ro.observe(sky);
 
-const T=v=>(v+60)/100*100;
+const T=v=>(v+60);
 const f=v=>String(v).replace('.',',').replace('-','−');
 const tRow=(l,a,b,c)=>`<div style="margin-top:10px;font-size:14px"><b>${l}</b> <span style="color:var(--mut)">${f(a)} bis ${f(b)} °C</span><div class="ttrack" style="margin-top:4px"><i style="position:absolute;left:${T(0)}%;top:2px;bottom:2px;width:1px;background:#0b2e3355"></i><i class="tbar" style="left:${T(a)}%;width:${T(b)-T(a)}%;background:${c}"></i></div></div>`;
 const towns=[['Sittensen',9.51,53.28],['Tostedt',9.71,53.28],['Buchholz',9.88,53.33],['Winsen',10.21,53.36],['Lüneburg',10.41,53.25],['Melbeck',10.40,53.18]];
 const X=lo=>(lo-9.42)*560,Y=la=>(53.42-la)*930;
 const route=[[9.51,53.28],[9.70,53.32],[9.93,53.365],[9.92,53.335],[10.05,53.31],[10.2,53.26],[10.27,53.235],[10.31,53.2],[10.40,53.18]];
-const mapSvg=()=>`<svg viewBox="0 0 620 260" role="img" aria-label="Flugroute 2026 zwischen Sittensen und Melbeck">
- <rect width="620" height="260" rx="10" fill="#eaf5ec"/>
- <ellipse cx="${X(10.0)}" cy="${Y(53.17)}" rx="90" ry="40" fill="#d3ead6"/><text x="${X(10.0)}" y="${Y(53.17)+5}" text-anchor="middle" font-size="13" font-style="italic" fill="#3b7a3a">Lüneburger Heide</text>
- <polyline points="${route.map(([a,b])=>X(a)+','+Y(b)).join(' ')}" fill="none" stroke="#ec7404" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
- ${towns.map(([n,a,b])=>`<circle cx="${X(a)}" cy="${Y(b)}" r="4" fill="#0b2e33"/><text x="${X(a)+(n==='Melbeck'?8:0)}" y="${Y(b)+(n==='Melbeck'?5:18)}" text-anchor="${n==='Melbeck'?'start':'middle'}" font-size="14" font-weight="600" fill="#0b2e33" paint-order="stroke" stroke="#eaf5ec" stroke-width="4">${n}</text>`).join('')}
- <text x="14" y="246" font-size="13" fill="#4d6b70">Strecke ca. 75 km (schematisch)</text></svg>`;
+const mapSvg=()=>`<svg viewBox="0 0 620 260" role="img" aria-label="Flugroute 2026 zwischen Sittensen und Melbeck"><rect width="620" height="260" rx="10" fill="#eaf5ec"/><ellipse cx="${X(10.0)}" cy="${Y(53.17)}" rx="90" ry="40" fill="#d3ead6"/><text x="${X(10.0)}" y="${Y(53.17)+5}" text-anchor="middle" font-size="13" font-style="italic" fill="#2f7a46">Lüneburger Heide</text><polyline points="${route.map(([a,b])=>X(a)+','+Y(b)).join(' ')}" fill="none" stroke="#ec7404" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>${towns.map(([n,a,b])=>`<circle cx="${X(a)}" cy="${Y(b)}" r="4" fill="#0b2e33"/><text x="${X(a)+(n==='Melbeck'?8:0)}" y="${Y(b)+(n==='Melbeck'?5:18)}" text-anchor="${n==='Melbeck'?'start':'middle'}" font-size="14" font-weight="600" fill="#0b2e33" paint-order="stroke" stroke="#eaf5ec" stroke-width="4">${n}</text>`).join('')}<text x="14" y="246" font-size="13" fill="#55707a">Strecke ca. 75 km (schematisch)</text></svg>`;
 const mis={
- '2026':()=>`<div class="mp"><div>
-   <h3>Mission 2026</h3>
-   <div class="big"><b>28 430 m</b><span>maximale Höhe</span></div>
-   <p style="color:var(--mut);margin:0">Team u. a. mit Maxi E.</p>
-   <div class="stats">
-    <div><b>−57,3 °C</b><span>kälteste Außentemperatur</span></div>
-    <div><b>4,6 hPa</b><span>niedrigster Luftdruck</span></div>
-    <div><b>104,1 km/h</b><span>höchste Geschwindigkeit</span></div>
-    <div><b>75,2 km</b><span>Flugstrecke</span></div>
-    <div><b>0,1–83,8 %</b><span>Luftfeuchtigkeit außen</span></div>
-    <div><b>4,04</b><span>max. UVA-Index</span></div>
-   </div>
-   <h3 style="font-size:16px;margin-top:16px">Temperaturen</h3>
-   ${tRow('Außen',-57.3,27.8,'#0aa3a3')}${tRow('Innen',4.4,37.1,'#ec7404')}
-   <p class="cap" style="margin-top:4px">Skala −60 bis 40 °C, Strich = 0 °C. Die Sonde hielt innen mindestens 4,4 °C, obwohl es draußen bis −57,3 °C kalt wurde.</p>
-  </div><div>
-   <div class="map">${mapSvg()}</div>
-   <p class="cap">Route zwischen Sittensen und Melbeck über Buchholz in der Nordheide. Das GPS-Höhenprofil zeigt nur bis 15 716 m; laut Datenlogger-Auswertung lag die maximale Höhe bei 28 430 m. Max. Infrarot-Lichtintensität: 25 165.</p>
-  </div></div>`,
+ '2026':()=>`<div class="mp"><div><h3 style="font-size:24px">Mission 2026</h3><div class="big"><b>28 430 m</b><span>maximale Höhe</span></div><p style="color:var(--mut);margin:0">Team u. a. mit Maxi E.</p>
+  <div class="stats"><div><b>−57,3 °C</b><span>kälteste Außentemperatur</span></div><div><b>4,6 hPa</b><span>niedrigster Luftdruck</span></div><div><b>104,1 km/h</b><span>höchste Geschwindigkeit</span></div><div><b>75,2 km</b><span>Flugstrecke</span></div><div><b>0,1–83,8 %</b><span>Luftfeuchtigkeit außen</span></div><div><b>4,04</b><span>max. UVA-Index</span></div></div>
+  <h3 style="font-size:16px;margin-top:16px">Temperaturen</h3>${tRow('Außen',-57.3,27.8,'#0aa3a3')}${tRow('Innen',4.4,37.1,'#ec7404')}
+  <p class="cap" style="margin-top:4px">Skala −60 bis 40 °C, Strich = 0 °C. Die Sonde hielt innen mindestens 4,4 °C, obwohl es draußen bis −57,3 °C kalt wurde.</p></div>
+  <div><div class="map">${mapSvg()}</div><p class="cap">Route zwischen Sittensen und Melbeck über Buchholz in der Nordheide. Das GPS-Höhenprofil zeigt nur bis 15 716 m; laut Datenlogger-Auswertung lag die maximale Höhe bei 28 430 m. Max. Infrarot-Lichtintensität: 25 165.</p></div></div>`,
  '2025':()=>`<h3>Mission 2025</h3><p style="margin:6px 0 0;color:var(--mut)">Infos zu dieser Mission folgen bald.</p>`,
  '2024':()=>`<h3>Mission 2024</h3><p style="margin:6px 0 0;color:var(--mut)">Infos zu dieser Mission folgen bald.</p>`
 };
 const openMis=y=>{document.querySelectorAll('#mis button').forEach(x=>x.classList.toggle('on',x.dataset.y===y));
- const m=document.getElementById('misInfo');m.hidden=false;m.innerHTML=mis[y]()};
+ const m=document.getElementById('misInfo');m.innerHTML=mis[y]();m.classList.remove('view');void m.offsetWidth;m.classList.add('view')};
 document.querySelectorAll('#mis button').forEach(b=>b.addEventListener('click',()=>openMis(b.dataset.y)));
 openMis('2026');
+
 const ids=['start','team','material','ziel','experimente','missionen','figuren','ergebnisse'];
 const show=id=>{const cur=ids.includes(id)?id:'start';
- ids.forEach(i=>document.getElementById(i).hidden=i!==cur);
+ ids.forEach(i=>{const el=document.getElementById(i);el.hidden=i!==cur;el.classList.remove('view')});
+ const el=document.getElementById(cur);void el.offsetWidth;el.classList.add('view');
  document.querySelectorAll('#nav a').forEach(a=>{a.getAttribute('href')==='#'+cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ const nv=document.getElementById('nav'),act=nv.querySelector('a[aria-current]');if(act&&nv.scrollWidth>nv.clientWidth)nv.scrollLeft=act.offsetLeft-nv.clientWidth/2+act.offsetWidth/2;
  try{history.replaceState(null,'','#'+cur)}catch(e){}
- window.scrollTo(0,0)};
+ window.scrollTo({top:0,behavior:'instant'})};
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show(a.getAttribute('href').slice(1))}));
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 let h0='';try{h0=location.hash.slice(1)}catch(e){}
 show(h0);
+addEventListener('load',()=>setTimeout(()=>window.scrollTo({top:0,behavior:'instant'}),0));
 }
 </script>
 
